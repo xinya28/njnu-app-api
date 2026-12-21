@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppThemeLight" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:colorAccent">@color/light_accent</item>
+        <item name="colorBg">@color/light_bg</item>
+        <item name="colorCard">@color/light_card</item>
+        <item name="colorSheet">@color/light_card</item>
+        <item name="colorAccent">@color/light_accent</item>
+        <item name="colorButtonSecondaryBg">@color/light_card</item>
+        <item name="colorButtonSecondaryStroke">@color/light_secondary_stroke</item>
+        <item name="colorTextPrimary">@color/light_text_primary</item>
+        <item name="colorTextSecondary">@color/light_text_secondary</item>
+        <item name="colorTextTertiary">@color/light_text_tertiary</item>
+        <item name="colorDivider">@color/light_divider</item>
+        <item name="colorChevron">@color/light_chevron</item>
+        <item name="colorSwitchTrackOff">@color/light_switch_track_off</item>
+    </style>
+
+    <style name="AppThemeDark" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:colorAccent">@color/dark_accent</item>
+        <item name="colorBg">@color/dark_bg</item>
+        <item name="colorCard">@color/dark_card</item>
+        <item name="colorSheet">@color/dark_card</item>
+        <item name="colorAccent">@color/dark_accent</item>
+        <item name="colorButtonSecondaryBg">@color/dark_card</item>
+        <item name="colorButtonSecondaryStroke">@color/dark_secondary_stroke</item>
+        <item name="colorTextPrimary">@color/dark_text_primary</item>
+        <item name="colorTextSecondary">@color/dark_text_secondary</item>
+        <item name="colorTextTertiary">@color/dark_text_tertiary</item>
+        <item name="colorDivider">@color/dark_divider</item>
+        <item name="colorChevron">@color/dark_chevron</item>
+        <item name="colorSwitchTrackOff">@color/dark_switch_track_off</item>
+    </style>
+</resources>

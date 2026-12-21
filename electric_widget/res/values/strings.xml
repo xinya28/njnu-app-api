@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">南师大电费</string>
+    <string name="widget_label">南师大电费小组件</string>
+    <string name="widget_desc">显示南师大宿舍剩余电量，每天自动更新</string>
+</resources>

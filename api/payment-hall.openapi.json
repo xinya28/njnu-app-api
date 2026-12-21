@@ -1,0 +1,362 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "南京师范大学缴费大厅只读接口（脱敏）",
+    "version": "1.0.0",
+    "description": "仅描述已在 Android 真机上匿名实测通过的 5 个只读接口。所有接口均为 POST JSON，请求体需带 time 与 sign；签名盐值不随仓库分发，本地运行时由环境变量 NNU_SIGN_SECRET 注入。详细算法见 docs/南师大App能力调研.md。写操作不属于本规范范围。"
+  },
+  "servers": [
+    {
+      "url": "http://apppay.njnu.edu.cn:7081",
+      "description": "缴费大厅（HTTP 明文）"
+    }
+  ],
+  "tags": [
+    {
+      "name": "缴费大厅已实测只读接口",
+      "description": "无需登录，仅需请求体签名"
+    }
+  ],
+  "paths": {
+    "/query/itemApp/getFeeItem": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "查询全部分类与项目列表",
+        "description": "匿名实测通过。返回 14 个分类及项目列表。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "epId": {
+                        "type": "string",
+                        "description": "epId",
+                        "example": "1"
+                      },
+                      "languageRecNum": {
+                        "type": "string",
+                        "description": "语言",
+                        "example": "zh"
+                      },
+                      "accNum": {
+                        "type": "string",
+                        "description": "账号编号，可空"
+                      }
+                    },
+                    "required": [
+                      "epId",
+                      "languageRecNum"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功，\"-1\" 多为签名校验失败等业务错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query/itemApp/validFeeItem": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "校验项目当前是否可缴",
+        "description": "匿名实测通过。示例响应 code=\"1\"、msg=\"项目校验通过\"。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "itemNum": {
+                        "type": "string",
+                        "description": "项目编号",
+                        "example": "30"
+                      },
+                      "languageRecNum": {
+                        "type": "string",
+                        "description": "语言",
+                        "example": "zh"
+                      }
+                    },
+                    "required": [
+                      "itemNum",
+                      "languageRecNum"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功，\"-1\" 多为签名校验失败等业务错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query/itemApp/queryDetail": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "查询项目详情",
+        "description": "匿名实测通过。返回项目名称、appName、minDealMoney、maxDealMoney、支付方式配置等。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "epId": {
+                        "type": "string",
+                        "description": "epId",
+                        "example": "1"
+                      },
+                      "itemNum": {
+                        "type": "string",
+                        "description": "项目编号",
+                        "example": "30"
+                      },
+                      "languageRecNum": {
+                        "type": "string",
+                        "description": "语言",
+                        "example": "zh"
+                      }
+                    },
+                    "required": [
+                      "epId",
+                      "itemNum",
+                      "languageRecNum"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功，\"-1\" 多为签名校验失败等业务错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adaptor/thirdParty/getLevel": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "查询电费地址树的某一层级",
+        "description": "匿名实测通过。iLevel 为 1~4；nodeId 由已选上级 addressId 用英文逗号拼接，一级传空串。注意东区 addressId 为数字型，后续层级必须传 addressId 而非显示名。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "itemNum": {
+                        "type": "string",
+                        "description": "电费项目编号，如西区 30、东区 34",
+                        "example": "30"
+                      },
+                      "appNum": {
+                        "type": "string",
+                        "description": "应用编号，如西区 8、东区 7",
+                        "example": "8"
+                      },
+                      "iLevel": {
+                        "type": "string",
+                        "description": "层级：1 校区/区域、2 楼栋、3 楼层、4 房间",
+                        "example": "1"
+                      },
+                      "nodeId": {
+                        "type": "string",
+                        "description": "上级 addressId 的逗号拼接；一级为空串",
+                        "example": ""
+                      }
+                    },
+                    "required": [
+                      "itemNum",
+                      "appNum",
+                      "iLevel"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功，\"-1\" 多为签名校验失败等业务错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/adaptor/thirdParty/getBalance": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "查询房间剩余电量（度）",
+        "description": "匿名实测通过。只需 itemNum、nodeId、time、sign，不携带任何用户信息。返回 data.usedAmp 为剩余电量字符串。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "itemNum": {
+                        "type": "string",
+                        "description": "电费项目编号，如西区 30、东区 34",
+                        "example": "30"
+                      },
+                      "nodeId": {
+                        "type": "string",
+                        "description": "四级 addressId 的逗号拼接；仅为占位符示例，实际值由 getLevel 逐级查询",
+                        "example": "<校区>,<楼栋>,<楼层>,<房间>"
+                      }
+                    },
+                    "required": [
+                      "itemNum",
+                      "nodeId"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功，\"-1\" 多为签名校验失败等业务错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SignedEnvelope": {
+        "type": "object",
+        "description": "所有请求共有的签名字段。签名算法：去空值、补 time、按 key 字典序拼接 value + '|'，末尾接本地签名盐值后取 MD5 小写 hex。",
+        "required": [
+          "time",
+          "sign"
+        ],
+        "properties": {
+          "time": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "example": "20260101000000",
+            "description": "yyyyMMddHHmmss（北京时间）"
+          },
+          "sign": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "example": "00000000000000000000000000000000",
+            "description": "MD5(拼接串 + 本地签名盐值)，小写十六进制"
+          }
+        }
+      },
+      "PaymentResponse": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "1",
+            "description": "字符串；\"1\" 成功，\"-1\" 多为签名失败"
+          },
+          "msg": {
+            "type": "string",
+            "nullable": true,
+            "example": "null"
+          },
+          "data": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "code"
+        ]
+      }
+    }
+  }
+}

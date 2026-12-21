@@ -1,0 +1,22 @@
+# 本地凭据与配置（不要提交）
+.env
+.env.*
+local.properties
+secrets.properties
+*.keystore
+*.jks
+*.pem
+*.p12
+
+# 构建产物与依赖
+build/
+gen/
+classes/
+*.apk
+*.idsig
+node_modules/
+
+# 编辑器/系统文件
+.DS_Store
+Thumbs.db
+*.swp

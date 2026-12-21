@@ -1,0 +1,41 @@
+{
+  "title": "智慧公寓 wxweb 水电相关接口（需登录 token）",
+  "baseUrl": "http://apppay.njnu.edu.cn:83",
+  "notes": [
+    "智慧公寓 wxweb 为 Vue SPA，请求头需要 token（sessionStorage）及登录态；未登录会 302 跳转 hoyOauth。",
+    "以下 3 个接口来自前端脚本静态提取，未在脱敏环境中实测；实测记录显示 App 内 token 可能已被挤下线。",
+    "personsn 为学号等个人标识，调用者应仅查询本人数据，不要把真实值提交到仓库。"
+  ],
+  "endpoints": [
+    {
+      "module": "appdata",
+      "method": "POST",
+      "path": "/fee/keanfeeinfo/getKeanStudenUtilitiesInfoByStudentsn",
+      "params": [
+        "personsn"
+      ],
+      "purpose": "学生水电信息"
+    },
+    {
+      "module": "appdata",
+      "method": "POST",
+      "path": "/fee/keanfeeinfo/getBillByZhnum",
+      "params": [
+        "personsn"
+      ],
+      "purpose": "账单列表"
+    },
+    {
+      "module": "appdata",
+      "method": "POST",
+      "path": "/fee/keanfeeinfo/getMeterReadingByZhnum",
+      "params": [
+        "personsn",
+        "type",
+        "startTime",
+        "endTime"
+      ],
+      "purpose": "抄表明细"
+    }
+  ]
+}

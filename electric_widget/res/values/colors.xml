@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 浅色（HyperLight 浅色） -->
+    <color name="light_bg">#FFFFFF</color>
+    <color name="light_card">#F2F2F2</color>
+    <color name="light_accent">#4078EF</color>
+    <color name="light_text_primary">#191919</color>
+    <color name="light_text_secondary">#808080</color>
+    <color name="light_text_tertiary">#A0A0A0</color>
+    <color name="light_divider">#E3E3E3</color>
+    <color name="light_chevron">#B5B5B5</color>
+    <color name="light_secondary_stroke">#DDDDDD</color>
+    <color name="light_switch_track_off">#DDDDDD</color>
+
+    <!-- 深色（HyperLight 深色） -->
+    <color name="dark_bg">#000000</color>
+    <color name="dark_card">#242424</color>
+    <color name="dark_accent">#4078EF</color>
+    <color name="dark_text_primary">#F2F2F2</color>
+    <color name="dark_text_secondary">#929292</color>
+    <color name="dark_text_tertiary">#6E6E73</color>
+    <color name="dark_divider">#333333</color>
+    <color name="dark_chevron">#5A5A5E</color>
+    <color name="dark_secondary_stroke">#3A3A3C</color>
+    <color name="dark_switch_track_off">#404040</color>
+</resources>

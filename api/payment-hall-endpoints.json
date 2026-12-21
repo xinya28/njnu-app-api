@@ -1,0 +1,259 @@
+{
+  "title": "南京师范大学缴费大厅接口清单（脱敏）",
+  "baseUrl": "http://apppay.njnu.edu.cn:7081",
+  "method": "POST",
+  "contentType": "application/json; charset=UTF-8",
+  "signing": {
+    "algorithm": "去掉空值字段；如无 time 则补当前北京时间 yyyyMMddHHmmss；按 key 字典序把“值 + |”拼接（对象值按 JSON 序列化），末尾接本地签名盐值，取 MD5 小写 hex 作为 sign。",
+    "secretInjection": "仓库不包含签名盐值；本地运行时通过环境变量 NNU_SIGN_SECRET 或未跟踪的本地配置提供。",
+    "notes": [
+      "签名只拼接 value，不拼接 key。",
+      "数组会被 JSON 序列化后参与签名，空数组会被删除。",
+      "响应 code == \"1\" 表示成功，code == \"-1\" 多为签名校验失败。"
+    ]
+  },
+  "verificationNotes": "仅标注为 verified-anonymous 的接口在真实设备上匿名实测过；其他条目为静态分析结果，未逐一验证。写操作通常需要页面 h5Token 请求头及已登录的 accInfo。",
+  "endpointCount": 30,
+  "endpoints": [
+    {
+      "constant": "j",
+      "method": "POST",
+      "path": "/query/itemApp/getFeeItem",
+      "purpose": "首页分类 + 项目列表",
+      "anonymousAvailability": "✅ 已实测",
+      "verification": "verified-anonymous"
+    },
+    {
+      "constant": "D",
+      "method": "POST",
+      "path": "/query/itemApp/validFeeItem",
+      "purpose": "项目有效性校验",
+      "anonymousAvailability": "✅ 已实测",
+      "verification": "verified-anonymous"
+    },
+    {
+      "constant": "y",
+      "method": "POST",
+      "path": "/query/itemApp/queryDetail",
+      "purpose": "项目详情（地址树/表单/限额）",
+      "anonymousAvailability": "✅ 已实测",
+      "verification": "verified-anonymous"
+    },
+    {
+      "constant": "r",
+      "method": "POST",
+      "path": "/query/itemApp/queryFeeItemFeeList",
+      "purpose": "项目下待缴费用列表",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "s",
+      "method": "POST",
+      "path": "/query/feeListApp/queryFeeListPro",
+      "purpose": "清单缴费查询",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "c",
+      "method": "POST",
+      "path": "/query/feeListApp/selectFeeListPro",
+      "purpose": "选择清单条目",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "d",
+      "method": "POST",
+      "path": "/query/feeListApp/appSelectFeelist",
+      "purpose": "移动端选择清单",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "f",
+      "method": "POST",
+      "path": "/query/feeListApp/getFeeListDetail",
+      "purpose": "清单详情",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "k",
+      "method": "POST",
+      "path": "/query/feeListApp/getConditionCol",
+      "purpose": "清单条件列",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "u",
+      "method": "POST",
+      "path": "/query/feeItemTypeApp/list",
+      "purpose": "项目分类列表",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "j2",
+      "method": "POST",
+      "path": "/adaptor/thirdParty/getLevel",
+      "purpose": "第三方（电控等）地址树层级",
+      "anonymousAvailability": "✅ 已实测",
+      "verification": "verified-anonymous"
+    },
+    {
+      "constant": "D2",
+      "method": "POST",
+      "path": "/adaptor/thirdParty/getFeeList",
+      "purpose": "第三方费用/地址列表",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "R",
+      "method": "POST",
+      "path": "/adaptor/thirdParty/getConditionCol",
+      "purpose": "第三方条件列",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "O",
+      "method": "POST",
+      "path": "/adaptor/thirdParty/getBalance",
+      "purpose": "第三方余额查询（电费剩余电量）",
+      "anonymousAvailability": "✅ 已实测",
+      "verification": "verified-anonymous"
+    },
+    {
+      "constant": "l",
+      "method": "POST",
+      "path": "/bill/payBook/evokePayment",
+      "purpose": "发起支付（普通项目）",
+      "anonymousAvailability": "需 h5Token/accInfo",
+      "verification": "requires-login-h5token"
+    },
+    {
+      "constant": "m",
+      "method": "POST",
+      "path": "/bill/payBook/mergePayment",
+      "purpose": "合并支付",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "p",
+      "method": "POST",
+      "path": "/bill/payBook/evokeFeeItem",
+      "purpose": "发起单项目缴费",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "P",
+      "method": "POST",
+      "path": "/bill/payBook/payFeeItem",
+      "purpose": "项目缴费确认",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "v",
+      "method": "POST",
+      "path": "/bill/payBook/cancelPayment",
+      "purpose": "取消支付",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "g",
+      "method": "POST",
+      "path": "/bill/payBook/paymentSupplement",
+      "purpose": "补缴",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "A",
+      "method": "POST",
+      "path": "/bill/payBook/evokeThirdFeeItem",
+      "purpose": "第三方项目发起缴费（电费充值）",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "M",
+      "method": "POST",
+      "path": "/bill/payBook/mergeThirdPayment",
+      "purpose": "第三方合并支付",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "h",
+      "method": "POST",
+      "path": "/query/payBookApp/count",
+      "purpose": "待缴笔数",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "b",
+      "method": "POST",
+      "path": "/query/payBookApp/list",
+      "purpose": "缴费单列表",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "L",
+      "method": "POST",
+      "path": "/query/payBookApp/detail",
+      "purpose": "缴费单详情",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "I",
+      "method": "POST",
+      "path": "/query/payBookApp/type",
+      "purpose": "缴费单类型",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "w",
+      "method": "POST",
+      "path": "/query/dockingYm/getAccInfo",
+      "purpose": "云马账号信息（免登页用 code 换 h5Token）",
+      "anonymousAvailability": "匿名换取 token",
+      "verification": "anonymous-token-exchange"
+    },
+    {
+      "constant": "C",
+      "method": "POST",
+      "path": "/invoice/voucherInfo/apply",
+      "purpose": "电子票据申请",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    },
+    {
+      "constant": "H",
+      "method": "POST",
+      "path": "/query/dictType/get",
+      "purpose": "字典",
+      "anonymousAvailability": "查",
+      "verification": "query-unverified"
+    },
+    {
+      "constant": "T",
+      "method": "POST",
+      "path": "/query/dockingYm/getYunMaCode",
+      "purpose": "云马缴费码",
+      "anonymousAvailability": "需登录",
+      "verification": "requires-login"
+    }
+  ]
+}

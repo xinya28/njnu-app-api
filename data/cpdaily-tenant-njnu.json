@@ -1,0 +1,64 @@
+{
+  "title": "南京师范大学在今日校园（CampusHoy）的公开租户配置（脱敏快照）",
+  "source": {
+    "method": "GET",
+    "url": "https://mobile.campushoy.com/v6/config/guest/tenant/info?ids=njnu",
+    "retrievedOn": "2026-12-22",
+    "httpStatus": 200,
+    "envelope": {
+      "errCode": 0,
+      "errMsg": "success"
+    }
+  },
+  "tenant": {
+    "id": "njnu",
+    "name": "南京师范大学",
+    "tenantCode": "10319",
+    "joinType": "NOTCLOUD",
+    "isEnter": 1
+  },
+  "serviceUrls": {
+    "idsUrl": "https://authserver.nnu.edu.cn/authserver",
+    "ampUrl": "https://hsnnu.nnu.edu.cn/newmobile/client",
+    "ampUrl2": "https://njnu.campusphere.net/wec-portal-mobile/client",
+    "msgUrl": "https://messageapi.campusphere.net/message_pocket_web",
+    "yktBalanceUrl": "http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/out/ekdz/getCardBalance.do",
+    "yktTransferUrl": "http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/runningQuery.do",
+    "yktQrCodeUrl": "http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/qrcode.do",
+    "xykUrl": "http://202.119.107.126:80/easytong_app/h5/h5FunctionList/SSO2H5",
+    "taskUrl": "http://gateway.nnu.edu.cn",
+    "wecloudUrl": "https://njnu.campusphere.net",
+    "feedbackUrl": "https://njnu.campusphere.net/wec-campusmart-feedback/client/index.html"
+  },
+  "publicFlags": {
+    "homePageDisplayItem": "NAME,ACADEMY,MAJOR,SIGNATURE,TAG,GRADE",
+    "appCacheDisable": "YES",
+    "badHttpsBlock": "NO",
+    "circleShowType": "HIDDEN",
+    "groupDisabled": "off",
+    "enableGroupTypes": [],
+    "conferenceOpen": false,
+    "onlineDocument": false,
+    "enableSchedule": 1,
+    "taskInterfaceType": "2",
+    "taskVersion": 0,
+    "homePageShow": "3",
+    "aiSwitch": 0,
+    "serviceBadge": 0,
+    "serviceClassify": "1",
+    "closeUserPassword": "1",
+    "closeInnerUserJs": "1",
+    "ywtStatus": "NO",
+    "enableIdentifiedUrl": 0,
+    "oldIdsVersion": 1
+  },
+  "redactedFields": [
+    "appId",
+    "taskAppId",
+    "msgAccessToken",
+    "msgAppId",
+    "msgAppIdIos"
+  ],
+  "redactionNote": "原始公开响应还含访问令牌和若干应用标识字段；这些字段未写入仓库，未用于调用，也不在本文档中显示。img 等非必要展示字段同样省略。",
+  "scopeNote": "该接口返回的是今日校园平台下学校公开配置；其中的 URL 仅作为入口线索，不表示已获授权访问或可匿名调用。"
+}

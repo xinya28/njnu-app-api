@@ -1,0 +1,87 @@
+{
+  "title": "南京师范大学 App 内置“意见反馈”H5接口目录（静态提取）",
+  "analyzedOn": "2026-12-22",
+  "entryUrl": "https://njnu.campusphere.net/wec-campusmart-feedback/client/index.html",
+  "baseUrl": "https://njnu.campusphere.net/",
+  "evidenceSource": "来源为南师大 App 公开租户配置中的 feedbackUrl；页面可在未登录状态访问，脚本从公开地址读取。",
+  "source": {
+    "html": "index.html",
+    "htmlSha256": "17b31c021838e6eba7d3289ea8175b1322f9607dd5bfa5f1c96fd143999d880a",
+    "scripts": [
+      {
+        "file": "assets/js/chunk-35c97fd4.1782721918541.js",
+        "bytes": 36266,
+        "sha256": "bf03ddb5a9e7c364c72d14b166354d0e5199ad6f899ac8bbd04ee04959617013"
+      },
+      {
+        "file": "assets/js/chunk-bf6c9ede.1782721918541.js",
+        "bytes": 5031,
+        "sha256": "d5d0a0c245efb564b1c43218513500e13ca4d6173e0cbce49858a71e3bdccd86"
+      },
+      {
+        "file": "assets/js/chunk-c70c7fce.1782721918541.js",
+        "bytes": 24839,
+        "sha256": "b95ea4a78898b71523609de3c467682a0fd3407ecf62dbff2fa90c80a719a9bb"
+      },
+      {
+        "file": "assets/js/chunk-vendors.1782721918541.js",
+        "bytes": 160874,
+        "sha256": "d4991c8e72bc5ca8b3d802a774a1f74dbae6d66a7e3623cf65378bd1fd070bac"
+      },
+      {
+        "file": "assets/js/index.1782721918541.js",
+        "bytes": 8057,
+        "sha256": "f0b1fd85a9b1c618b21334289e80647c480b50d67b2cfaa894b8c58e2cb46597"
+      }
+    ]
+  },
+  "request": {
+    "method": "按端点使用 GET/POST",
+    "contentType": "application/json",
+    "notes": [
+      "前端 axios baseURL 为 \"/\"；请求目标为 https://njnu.campusphere.net 下的完整路径。",
+      "脚本中未见签名算法。",
+      "未对任何端点发起请求：submit 是写操作，列表/详情可能包含个人数据；其余配置接口也保持静态未验证。"
+    ]
+  },
+  "summary": {
+    "endpointCount": 5,
+    "verifiedAnonymousCount": 0
+  },
+  "endpoints": [
+    {
+      "path": "/wec-campusmart-feedback/client/api/feedback/submit",
+      "method": "POST",
+      "purpose": "提交意见反馈（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/wec-campusmart-feedback/client/api/feedback/my-list",
+      "method": "GET",
+      "purpose": "查询本人意见反馈列表（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/wec-campusmart-feedback/client/api/feedback/detail",
+      "method": "GET",
+      "purpose": "查询意见反馈详情（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/wec-campusmart-chains/chains/getJsConfig",
+      "method": "POST",
+      "purpose": "获取 JS SDK/配置信息",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/wec-campushoy-pc-apps/file/getFileConfig",
+      "method": "GET",
+      "purpose": "获取文件展示配置（fileName 参数）",
+      "verification": "static-unverified"
+    }
+  ],
+  "notes": [
+    "用途根据路径与前端调用点推定；非学校官方接口文档。",
+    "本仓库不保存反馈页面原始 HTML、脚本或任何反馈数据。"
+  ]
+}

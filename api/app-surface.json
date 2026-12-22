@@ -1,0 +1,828 @@
+{
+  "title": "南京师范大学 App Android 安装包静态面（脱敏）",
+  "analyzedOn": "2026-12-22",
+  "package": {
+    "name": "com.wisedu.cpdaily.njnu",
+    "label": "南京师范大学",
+    "versionName": "10.1.2",
+    "versionCode": 100102
+  },
+  "artifact": {
+    "fileName": "njnu-10.1.2.apk",
+    "bytes": 126559008,
+    "md5": "c76191e580c24e40db3d4007ee42d03a",
+    "sha256": "21e651fff71475c626596166fb281c429e564f1fe76340baee67e7ac80c53220",
+    "zipEntries": 9847,
+    "dexEntries": [
+      "classes.dex"
+    ],
+    "originalApkStoredInRepo": false
+  },
+  "source": {
+    "appListings": [
+      "https://sj.qq.com/appdetail/com.wisedu.cpdaily.njnu",
+      "https://app.mi.com/details?id=com.wisedu.cpdaily.njnu"
+    ],
+    "schoolNotice": "https://www.njnu.edu.cn/info/1098/18036.htm",
+    "note": "从腾讯应用宝页面元数据给出的公开 CDN 下载；下载后 MD5 与商店元数据一致。原始 APK 不提交到仓库。"
+  },
+  "signer": {
+    "owner": "CN=南师大, OU=中华人民共和国, O=南京师范大学, L=南京市, ST=江苏省, C=86",
+    "sha256": "20:58:41:11:64:9C:C5:79:7F:82:7A:99:A0:76:D0:9F:AF:37:FC:D7:39:67:CA:AB:D9:98:BD:4F:9D:36:07:2F",
+    "sha1": "6D:D8:F3:A9:DD:C5:20:2F:A0:44:DB:90:80:32:49:D3:63:64:16:96",
+    "serialNumber": "14e8ef45",
+    "validFrom": "2022-08-03",
+    "validTo": "2072-07-21",
+    "note": "按 JAR 签名证书块读取（keytool）；未在此步验证 APK 未知来源安装策略。"
+  },
+  "android": {
+    "minSdkVersion": 23,
+    "targetSdkVersion": 30,
+    "compileSdkVersion": 37,
+    "abis": [
+      "arm64-v8a"
+    ],
+    "launchableActivity": "com.wisorg.wisedu.login.WelcomeActivity",
+    "applicationClass": "s.h.e.l.l.S",
+    "appComponentFactory": "s.h.e.l.l.A",
+    "usesCleartextTraffic": true,
+    "allowBackup": false,
+    "largeHeap": true
+  },
+  "protection": {
+    "kind": "iJiami-style launcher shell",
+    "dexFiles": [
+      {
+        "name": "classes.dex",
+        "bytes": 13876,
+        "classes": [
+          "s.h.e.l.l.A",
+          "s.h.e.l.l.C",
+          "s.h.e.l.l.N",
+          "s.h.e.l.l.S"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "path": "assets/ijiami.dat",
+        "bytes": 18389504
+      },
+      {
+        "path": "assets/ijiami.ajm",
+        "bytes": 9752007
+      },
+      {
+        "path": "assets/alauncher.dat",
+        "bytes": 19110975
+      },
+      {
+        "path": "assets/alaunchec.dat",
+        "bytes": 20884
+      },
+      {
+        "path": "assets/IJMDal.Data",
+        "bytes": 559696
+      },
+      {
+        "path": "assets/signed.bin",
+        "bytes": 309872
+      },
+      {
+        "path": "assets/af.bin",
+        "bytes": 161584
+      },
+      {
+        "path": "assets/bicon.dat",
+        "bytes": 227046
+      }
+    ],
+    "nativeLoaders": [
+      "assets/ijm_lib/arm64-v8a/libexec.so",
+      "assets/ijm_lib/arm64-v8a/libexecmain.so"
+    ],
+    "evidence": "这些载荷熵约 7.99–8.00 bits/byte，未发现明文 com/wisorg 类名或 http 字符串；真实业务 DEX 在静态解包中不可直接读取。",
+    "staticConclusion": "可解析 Manifest、资源、原生库、资源字符串和公开前端；无法在未运行/未脱壳的情况下恢复原始业务 DEX 的 Java 代码或完整接口清单。"
+  },
+  "components": {
+    "counts": {
+      "activity": 147,
+      "activity-alias": 1,
+      "service": 34,
+      "receiver": 10,
+      "provider": 21
+    },
+    "exportedCount": 28,
+    "exported": [
+      {
+        "type": "activity",
+        "name": "com.wisorg.wisedu.push.CpPushBrandActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.wisorg.wisedu.login.WelcomeActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.wisorg.wisedu.common.SchemeActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "cn.sharesdk.tencent.qq.ReceiveActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.wisedu.cpdaily.njnu.wxapi.WXEntryActivity",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "activity",
+        "name": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.igexin.sdk.GetuiActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.xiaomi.mipush.sdk.NotificationClickedActivity",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "activity",
+        "name": "io.rong.push.notification.RongBridgeActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "cn.fly.id.FlyIDActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.mob.id.MobIDActivity",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "activity",
+        "name": "com.sensorsdata.sf.ui.view.DialogActivity",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "service",
+        "name": "com.wisorg.wisedu.push.GeTuiPushService",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "service",
+        "name": "com.igexin.sdk.OppoPushService",
+        "permission": "com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "service",
+        "name": "com.igexin.sdk.OppoAppPushService",
+        "permission": "com.heytap.mcs.permission.RECIEVE_PUSH_MESSAGE",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "service",
+        "name": "cn.fly.id.FlyIDService",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "service",
+        "name": "com.mob.id.MobIDService",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "service",
+        "name": "com.igexin.sdk.GTIntentService",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "service",
+        "name": "com.igexin.sdk.GService",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "service",
+        "name": "io.rong.push.rongpush.PushService",
+        "permission": "android.permission.BIND_JOB_SERVICE",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "service",
+        "name": "com.xiaomi.mipush.sdk.PushMessageHandler",
+        "permission": "com.xiaomi.xmsf.permission.MIPUSH_RECEIVE",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "service",
+        "name": "com.vivo.push.sdk.service.CommandClientService",
+        "permission": "com.push.permission.UPSTAGESERVICE",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "receiver",
+        "name": "io.rong.push.rongpush.PushReceiver",
+        "hasIntentFilter": false
+      },
+      {
+        "type": "receiver",
+        "name": "androidx.profileinstaller.ProfileInstallReceiver",
+        "permission": "android.permission.DUMP",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "receiver",
+        "name": "com.huawei.hms.support.api.push.PushMsgReceiver",
+        "permission": "com.wisedu.cpdaily.njnu.permission.PROCESS_PUSH_MSG",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "receiver",
+        "name": "com.huawei.hms.support.api.push.PushReceiver",
+        "permission": "com.wisedu.cpdaily.njnu.permission.PROCESS_PUSH_MSG",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "receiver",
+        "name": "com.igexin.sdk.MiuiPushReceiver",
+        "hasIntentFilter": true
+      },
+      {
+        "type": "provider",
+        "name": "com.huawei.hms.support.api.push.PushProvider",
+        "hasIntentFilter": false
+      }
+    ]
+  },
+  "permissions": {
+    "declarationCount": 74,
+    "uniqueCount": 71,
+    "declared": [
+      "android.permision.TURN_SCREEN_ON",
+      "android.permission.ACCESS_BACKGROUND_LOCATION",
+      "android.permission.ACCESS_COARSE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION",
+      "android.permission.ACCESS_FINE_LOCATION_LOCATION",
+      "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+      "android.permission.ACCESS_NETWORK_STATE",
+      "android.permission.ACCESS_WIFI_STATE",
+      "android.permission.BAIDU_LOCATION_SERVICE",
+      "android.permission.BLUETOOTH",
+      "android.permission.BLUETOOTH_ADMIN",
+      "android.permission.BLUETOOTH_ADVERTISE",
+      "android.permission.BLUETOOTH_CONNECT",
+      "android.permission.BLUETOOTH_SCAN",
+      "android.permission.BROADCAST_STICKY",
+      "android.permission.CAMERA",
+      "android.permission.CHANGE_NETWORK_STATE",
+      "android.permission.CHANGE_WIFI_STATE",
+      "android.permission.DISABLE_KEYGUARD",
+      "android.permission.FLASHLIGHT",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.FOREGROUND_SERVICE_CAMERA",
+      "android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE",
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION",
+      "android.permission.FOREGROUND_SERVICE_MICROPHONE",
+      "android.permission.GET_TASKS",
+      "android.permission.GET_TOP_ACTIVITY_INFO",
+      "android.permission.INSTALL_PACKAGES",
+      "android.permission.INTERNET",
+      "android.permission.KILL_BACKGROUND_PROCESSES",
+      "android.permission.MODIFY_AUDIO_SETTINGS",
+      "android.permission.NEARBY_WIFI_DEVICES",
+      "android.permission.NFC",
+      "android.permission.POST_NOTIFICATIONS",
+      "android.permission.QUERY_ALL_PACKAGES",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.READ_MEDIA_AUDIO",
+      "android.permission.READ_MEDIA_IMAGES",
+      "android.permission.READ_MEDIA_VIDEO",
+      "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+      "android.permission.READ_PHONE_STATE",
+      "android.permission.READ_SETTINGS",
+      "android.permission.RECEIVE_BOOT_COMPLETED",
+      "android.permission.RECORD_AUDIO",
+      "android.permission.REORDER_TASKS",
+      "android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS",
+      "android.permission.REQUEST_INSTALL_PACKAGES",
+      "android.permission.SCHEDULE_EXACT_ALARM",
+      "android.permission.SYSTEM_ALERT_WINDOW",
+      "android.permission.USE_BIOMETRIC",
+      "android.permission.USE_FINGERPRINT",
+      "android.permission.VIBRATE",
+      "android.permission.WAKE_LOCK",
+      "android.permission.WRITE_EXTERNAL_STORAGE",
+      "com.android.launcher.permission.INSTALL_SHORTCUT",
+      "com.coloros.mcs.permission.RECIEVE_MCS_MESSAGE",
+      "com.heytap.mcs.permission.RECIEVE_MCS_MESSAGE",
+      "com.hihonor.push.permission.READ_PUSH_NOTIFICATION_INFO",
+      "com.huawei.android.launcher.permission.CHANGE_BADGE",
+      "com.sec.android.provider.badge.permission.READ",
+      "com.sec.android.provider.badge.permission.WRITE",
+      "com.vivo.notification.permission.BADGE_ICON",
+      "com.wisedu.cpdaily.njnu.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "com.wisedu.cpdaily.njnu.permission.MIPUSH_RECEIVE",
+      "com.wisedu.cpdaily.njnu.permission.PROCESS_PUSH_MSG",
+      "com.wisedu.cpdaily.njnu.permission.PUSH_PROVIDER",
+      "com.wisedu.cpdaily.njnu.permission.RONG_ACCESS_RECEIVER",
+      "com.wisedu.cpdaily.njnu.permission.RONG_BRIDGE_ACTIVITY",
+      "getui.permission.GetuiService.com.wisedu.cpdaily.njnu",
+      "org.simalliance.openmobileapi.SMARTCARD"
+    ]
+  },
+  "deepLinks": [
+    {
+      "component": "com.wisorg.wisedu.push.CpPushBrandActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT",
+        "android.intent.category.BROWSABLE"
+      ],
+      "data": {
+        "android:scheme": "campusgetuipush",
+        "android:host": "com.wisedu.cpdaily.njnu",
+        "android:path": "/detail"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT",
+        "android.intent.category.BROWSABLE"
+      ],
+      "data": {
+        "android:scheme": "campusnextinsnjnu"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.BROWSABLE",
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "yiban"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.BROWSABLE",
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "sac1d7ffb4"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "rong",
+        "android:host": "com.wisedu.cpdaily.njnu",
+        "android:pathPrefix": "/conversationlist"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "rong",
+        "android:host": "com.wisedu.cpdaily.njnu",
+        "android:pathPrefix": "/subconversationlist"
+      }
+    },
+    {
+      "component": "com.wisorg.wisedu.common.SchemeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "rong",
+        "android:host": "com.wisedu.cpdaily.njnu",
+        "android:pathPrefix": "/conversation/"
+      }
+    },
+    {
+      "component": "cn.sharesdk.tencent.qq.ReceiveActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT",
+        "android.intent.category.BROWSABLE"
+      ],
+      "data": {
+        "android:scheme": "tencent"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.SEND"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:mimeType": "image/*"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.SEND"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:mimeType": "video/*"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.SEND"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:mimeType": "audio/*"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.SEND"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:mimeType": "application/*"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.SEND"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:mimeType": "text/*"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "file"
+      }
+    },
+    {
+      "component": "com.wisedu.frog.im.forward.ForwardHomeActivity",
+      "actions": [
+        "android.intent.action.VIEW"
+      ],
+      "categories": [
+        "android.intent.category.DEFAULT"
+      ],
+      "data": {
+        "android:scheme": "content"
+      }
+    }
+  ],
+  "cordova": {
+    "configPath": "res/xml/config.xml",
+    "appendUserAgent": "cpdaily/9.5.0 wisedu/9.5.0",
+    "accessOrigin": "*",
+    "allowNavigation": [
+      "http://*/*",
+      "https://*/*",
+      "cdvfile:*"
+    ],
+    "featureCount": 31,
+    "features": [
+      {
+        "name": "Whitelist",
+        "androidPackage": "org.apache.cordova.whitelist.WhitelistPlugin"
+      },
+      {
+        "name": "Device",
+        "androidPackage": "org.apache.cordova.device.Device"
+      },
+      {
+        "name": "Battery",
+        "androidPackage": "org.apache.cordova.batterystatus.BatteryListener"
+      },
+      {
+        "name": "Camera",
+        "androidPackage": "org.apache.cordova.camera.CameraLauncher"
+      },
+      {
+        "name": "Compass",
+        "androidPackage": "org.apache.cordova.deviceorientation.CompassListener"
+      },
+      {
+        "name": "Notification",
+        "androidPackage": "org.apache.cordova.dialogs.Notification"
+      },
+      {
+        "name": "File",
+        "androidPackage": "org.apache.cordova.file.FileUtils"
+      },
+      {
+        "name": "FileTransfer",
+        "androidPackage": "org.apache.cordova.filetransfer.FileTransfer"
+      },
+      {
+        "name": "Geolocation",
+        "androidPackage": "org.apache.cordova.geolocation.Geolocation"
+      },
+      {
+        "name": "Globalization",
+        "androidPackage": "org.apache.cordova.globalization.Globalization"
+      },
+      {
+        "name": "InAppBrowser",
+        "androidPackage": "org.apache.cordova.inappbrowser.InAppBrowser"
+      },
+      {
+        "name": "Media",
+        "androidPackage": "org.apache.cordova.media.AudioHandler"
+      },
+      {
+        "name": "Capture",
+        "androidPackage": "org.apache.cordova.mediacapture.Capture"
+      },
+      {
+        "name": "NetworkStatus",
+        "androidPackage": "org.apache.cordova.networkinformation.NetworkManager"
+      },
+      {
+        "name": "Vibration",
+        "androidPackage": "org.apache.cordova.vibration.Vibration"
+      },
+      {
+        "name": "StatusBar",
+        "androidPackage": "org.apache.cordova.statusbar.StatusBar"
+      },
+      {
+        "name": "Accelerometer",
+        "androidPackage": "org.apache.cordova.devicemotion.AccelListener"
+      },
+      {
+        "name": "MAMPDevice",
+        "androidPackage": "com.wisedu.pluginimpl.DeviceImpl"
+      },
+      {
+        "name": "MAMPDatabase",
+        "androidPackage": "com.wisedu.pluginimpl.DataBaseImpl"
+      },
+      {
+        "name": "MAMPGeolocation",
+        "androidPackage": "com.wisedu.pluginimpl.GeolocationImpl"
+      },
+      {
+        "name": "SystemAbility",
+        "androidPackage": "com.wisedu.pluginimpl.SystemAbilityImpl"
+      },
+      {
+        "name": "UI",
+        "androidPackage": "com.wisedu.pluginimpl.UIImpl"
+      },
+      {
+        "name": "QRCode",
+        "androidPackage": "com.wisedu.pluginimpl.QRCodeImpl"
+      },
+      {
+        "name": "Map",
+        "androidPackage": "com.wisedu.pluginimpl.MapImpl"
+      },
+      {
+        "name": "MAMPMedia",
+        "androidPackage": "com.wisedu.pluginimpl.MediaImpl"
+      },
+      {
+        "name": "cpdaily",
+        "androidPackage": "com.wisedu.pluginimpl.CpDailyImpl"
+      },
+      {
+        "name": "Social",
+        "androidPackage": "com.wisedu.pluginimpl.SocialImpl"
+      },
+      {
+        "name": "MAMPHTTP",
+        "androidPackage": "com.wisedu.pluginimpl.HttpImpl"
+      },
+      {
+        "name": "JCpdaily",
+        "androidPackage": "com.wisorg.wisedu.cordova.JCpdaily"
+      },
+      {
+        "name": "JCpdaily_BJCA",
+        "androidPackage": "com.bjca.CqdyBJCA"
+      },
+      {
+        "name": "JCpdaily_BJCACoss",
+        "androidPackage": "com.bjca.UnifyBJCACoss"
+      }
+    ]
+  },
+  "securityConfig": {
+    "networkSecurityConfigBaseCleartext": true,
+    "explicitCleartextDomains": [
+      "10010.com"
+    ],
+    "manifestEmbeddedCredentialFields": [
+      "RONG_CLOUD_APP_KEY",
+      "com.baidu.lbsapi.API_KEY",
+      "com.amap.api.v2.apikey",
+      "PUSH_APPID",
+      "Mob-AppKey",
+      "Mob-AppSecret",
+      "OPPOPUSH_APPKEY",
+      "OPPOPUSH_APPSECRET",
+      "GETUI_APPID",
+      "com.huawei.hms.client.appid",
+      "com.hihonor.push.app_id",
+      "MIPUSH_APPID",
+      "MIPUSH_APPKEY",
+      "api_key",
+      "app_id"
+    ],
+    "note": "meta-data 可观察到非空 SDK Key/AppSecret/AppID 等字段；只保留字段名，值一律不入库、不用于调用。"
+  },
+  "sdkFamilies": [
+    {
+      "name": "Wisedu 今日校园核心 / Cordova 容器",
+      "evidence": [
+        "com.wisorg.wisedu.*",
+        "com.wisedu.campushoy.*",
+        "com.wisedu.frog.*",
+        "com.wisedu.mampshell.*",
+        "31 个 Cordova feature"
+      ]
+    },
+    {
+      "name": "iJiami（爱加密）壳",
+      "evidence": [
+        "android:name=s.h.e.l.l.S",
+        "android:appComponentFactory=s.h.e.l.l.A",
+        "assets/ijiami.*、alauncher.dat、libexec*.so"
+      ]
+    },
+    {
+      "name": "融云 RongCloud IM/推送",
+      "evidence": [
+        "io.rong.* 组件",
+        "原生库 libRongIMLib.so"
+      ]
+    },
+    {
+      "name": "个推 Getui",
+      "evidence": [
+        "com.igexin.sdk.*",
+        "com.getui.gtc.*",
+        "PUSH_APPID/GETUI_APPID 字段"
+      ]
+    },
+    {
+      "name": "华为 HMS / ScanKit / Meeting / Push",
+      "evidence": [
+        "com.huawei.hms.*",
+        "com.huawei.hwmconf.*",
+        "com.huawei.agconnect.*",
+        "libhwm_sdk_ext.so"
+      ]
+    },
+    {
+      "name": "荣耀、小米、vivo、OPPO/欢太推送",
+      "evidence": [
+        "com.hihonor.push.* 元数据",
+        "com.xiaomi.mipush.*",
+        "com.vivo.push.*",
+        "com.coloros.mcs/com.heytap.mcs 权限与服务"
+      ]
+    },
+    {
+      "name": "百度定位/地图",
+      "evidence": [
+        "com.baidu.location.f",
+        "libBaiduMapSDK_map_v7_6_7.so",
+        "com.baidu.lbsapi.API_KEY 字段"
+      ]
+    },
+    {
+      "name": "高德地图/定位",
+      "evidence": [
+        "com.amap.api.location.APSService",
+        "libAMapSDK_MAP_v10_0_600.so",
+        "com.amap.api.v2.apikey 字段"
+      ]
+    },
+    {
+      "name": "神策分析 SensorsData",
+      "evidence": [
+        "com.sensorsdata.analytics.android.*",
+        "com.sensorsdata.sf.*"
+      ]
+    },
+    {
+      "name": "KF5 客服 SDK",
+      "evidence": [
+        "com.kf5.sdk.*",
+        "com.kf5.sdk.im.service.MessageService"
+      ]
+    },
+    {
+      "name": "MobTech / ShareSDK / FlyID",
+      "evidence": [
+        "cn.sharesdk.*",
+        "com.mob.id.*",
+        "cn.fly.id.*",
+        "Mob-AppKey/Mob-AppSecret 字段"
+      ]
+    },
+    {
+      "name": "腾讯云视频/直播与腾讯浏览服务",
+      "evidence": [
+        "com.tencent.liteav.*",
+        "libliteavsdk.so",
+        "libtxffmpeg.so",
+        "com.tencent.tbs.one.optional.TBSOneStandaloneService"
+      ]
+    },
+    {
+      "name": "创蓝闪验 / 中国移动一键登录",
+      "evidence": [
+        "com.chuanglan.shanyan_sdk.*",
+        "com.cmic.gen.sdk.*"
+      ]
+    },
+    {
+      "name": "BJCA 数字证书",
+      "evidence": [
+        "cn.org.bjca.*",
+        "Cordova features JCpdaily_BJCA、JCpdaily_BJCACoss"
+      ]
+    },
+    {
+      "name": "AndroidX / CameraX / ZXing / 华为 ScanKit",
+      "evidence": [
+        "androidx.* 组件与权限",
+        "com.journeyapps.barcodescanner.*",
+        "com.huawei.hms.hmsscankit.*"
+      ]
+    }
+  ],
+  "limitation": [
+    "未连接 Android 真机或模拟器；没有动态运行 App。",
+    "没有尝试绕过注册、登录、证书绑定或加固保护；没有调用用户态接口。",
+    "接口用途是根据路径字面量和公开前端配置的推断，非学校官方说明。"
+  ]
+}

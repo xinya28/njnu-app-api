@@ -1,0 +1,437 @@
+{
+  "title": "南京师范大学“网上服务大厅/wec-amp-portal”前端接口目录（静态提取）",
+  "analyzedOn": "2026-12-22",
+  "portalEntry": "https://njnu.campusphere.net/wec-amp-portal/login.html",
+  "baseUrl": "https://njnu.campusphere.net/wec-amp-portal/",
+  "evidenceSource": "南师大 App 的公开租户配置 wecloudUrl=https://njnu.campusphere.net，重定向到上述门户登录页；再从公开登录页加载的 chunk-common 脚本中解析。",
+  "source": {
+    "loginHtml": "login.html",
+    "scripts": [
+      {
+        "path": "js/chunk-common.0c7aeea8.js",
+        "bytes": 160583,
+        "sha256": "7debbd155aa3554938034ee8f918483c597b384bdb2eabe9c13ce6047552d53d"
+      },
+      {
+        "path": "js/login.c7dfc39b.js",
+        "bytes": 8825,
+        "sha256": "75344ee11da5f98ff82c204e026efae60c74475ac5e204664731fa6dfea6da3a"
+      },
+      {
+        "path": "js/chunk-vendors.06581b2f.js",
+        "bytes": 419842,
+        "sha256": "99d7cc0a29ce64187eaee06052a774277411fffa07c62c72bdf3184c7c55ad6e"
+      }
+    ],
+    "vendorScan": "vendor chunk 已扫描，没有新增 Wisedu API 路径。"
+  },
+  "request": {
+    "method": "POST",
+    "contentType": "application/json",
+    "credentials": "withCredentials: true（浏览器携带门户会话 Cookie）",
+    "notes": [
+      "静态脚本中未见针对这些请求的签名算法或额外 Authorization 头。",
+      "baseURL 为 /wec-amp-portal/；接口可能在未登录时返回 WEC-HASLOGIN=false 与 WEC-REDIRECTURL=/portal/login。"
+    ]
+  },
+  "summary": {
+    "endpointCount": 50,
+    "allPost": true,
+    "verifiedAnonymousPaths": [
+      "/school/getSchoolInfo"
+    ],
+    "categories": {
+      "博雅助手/搜索": 11,
+      "消息": 5,
+      "通知": 5,
+      "学校信息": 2,
+      "服务目录": 8,
+      "系统": 3,
+      "任务/流程": 13,
+      "用户中心": 3
+    }
+  },
+  "probeResults": [
+    {
+      "path": "/school/getSchoolInfo",
+      "requestBody": {},
+      "httpStatus": 200,
+      "code": "\"0\"",
+      "result": "成功返回公开的门户显示配置（网上办事大厅标题、Logo/欢迎语等字段；未包含账号数据）。"
+    },
+    {
+      "path": "/school/getBanner",
+      "requestBody": {},
+      "httpStatus": 200,
+      "result": "code=0，但 datas.WEC-HASLOGIN=false、WEC-REDIRECTURL=/portal/login；未返回横幅内容。"
+    },
+    {
+      "path": "/system/getSystemHelp",
+      "requestBody": {},
+      "httpStatus": 200,
+      "result": "code=0，WEC-HASLOGIN=false；未返回帮助内容。"
+    },
+    {
+      "path": "/task/getCurrentTimestamp",
+      "requestBody": {},
+      "httpStatus": 200,
+      "result": "code=0，WEC-HASLOGIN=false；未返回时间戳。"
+    }
+  ],
+  "notes": [
+    "本次仅匿名请求了上面 4 个只读接口；未调用任何标记为“写操作”的接口，也未查询个人任务、消息、通知、用户数据。",
+    "用途为根据接口名/前端调用点推定；学校未提供官方接口文档，可能与实际行为有差异。"
+  ],
+  "endpoints": [
+    {
+      "path": "/boya/clearPcHistorySearchKeywords",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "清空 PC 端搜索历史（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/feedback",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "提交问答反馈（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getAttachmentsSendEmail",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取附件发送邮箱配置",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getGreetings",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取助手问候语",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getHotQuestions",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取热门问题",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getInputAssociation",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取输入联想词",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getPcHistorySearchKeywords",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取 PC 端搜索历史",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getQuestionAnswer",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取问答内容",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/getSearchResult",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "获取搜索结果",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/searchServices",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "搜索服务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/boya/sendAttachmentsEmail",
+      "method": "POST",
+      "category": "博雅助手/搜索",
+      "purpose": "发送带附件的邮件（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/message/getMsgDetail",
+      "method": "POST",
+      "category": "消息",
+      "purpose": "获取消息详情",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/message/getMsgList",
+      "method": "POST",
+      "category": "消息",
+      "purpose": "获取消息列表",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/message/getRealTimeMsgs",
+      "method": "POST",
+      "category": "消息",
+      "purpose": "获取实时消息",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/message/markAllMsgsAsRead",
+      "method": "POST",
+      "category": "消息",
+      "purpose": "全部消息标记为已读（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/message/markMsgAsRead",
+      "method": "POST",
+      "category": "消息",
+      "purpose": "单条消息标记为已读（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/notice/confirmNotice",
+      "method": "POST",
+      "category": "通知",
+      "purpose": "确认通知（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/notice/getCategorys",
+      "method": "POST",
+      "category": "通知",
+      "purpose": "获取通知分类",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/notice/getItems",
+      "method": "POST",
+      "category": "通知",
+      "purpose": "获取通知列表",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/notice/getUnconfirmNoticeList",
+      "method": "POST",
+      "category": "通知",
+      "purpose": "获取未确认通知列表",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/notice/proxy",
+      "method": "POST",
+      "category": "通知",
+      "purpose": "通知代理接口（具体参数未验证）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/school/getBanner",
+      "method": "POST",
+      "category": "学校信息",
+      "purpose": "获取学校横幅/轮播",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/school/getSchoolInfo",
+      "method": "POST",
+      "category": "学校信息",
+      "purpose": "获取门户学校信息（匿名实测成功）",
+      "verification": "verified-anonymous"
+    },
+    {
+      "path": "/service/clearPcHistorySearchKeywords",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "清空服务搜索历史（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getFastServices",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取快捷服务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getHistoryServices",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取历史使用服务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getPcHistorySearchKeywords",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取服务搜索历史",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getRecommendServices",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取推荐服务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getServices",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取服务列表",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/getSpecifiedCategoricalLabels",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "获取指定分类标签",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/service/selectService",
+      "method": "POST",
+      "category": "服务目录",
+      "purpose": "选择/记录常用服务（按接口名推定）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/system/getSystemHelp",
+      "method": "POST",
+      "category": "系统",
+      "purpose": "获取系统帮助",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/system/getSystemUpdateRecords",
+      "method": "POST",
+      "category": "系统",
+      "purpose": "获取系统更新记录",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/system/getSystemUpdateUserTip",
+      "method": "POST",
+      "category": "系统",
+      "purpose": "获取系统更新用户提示",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getCurrentTimestamp",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取当前时间戳",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getDoneTasks",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取已办任务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getFlowDetail",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取流程详情",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getMyFlowInstances",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取我的流程实例（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getOperationFields",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取办理操作字段",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getOrigins",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取任务来源",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getQuickDealTasks",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取快捷办理任务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getRealTimeTasks",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取实时任务",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getTaskDetail",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取任务详情（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getTaskSummary",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取任务摘要",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/getTodoTasks",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "获取待办任务（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/markTaskAsRead",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "标记任务为已读（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/task/quickDealTask",
+      "method": "POST",
+      "category": "任务/流程",
+      "purpose": "快捷办理任务（写操作）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/user/getUserAndConfigInfo",
+      "method": "POST",
+      "category": "用户中心",
+      "purpose": "获取用户及配置信息（个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/user/getUserCareDataNew",
+      "method": "POST",
+      "category": "用户中心",
+      "purpose": "获取用户关注数据（新版，个人数据）",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/user/getUserCareRealData",
+      "method": "POST",
+      "category": "用户中心",
+      "purpose": "获取用户关注实时数据（个人数据）",
+      "verification": "static-unverified"
+    }
+  ]
+}

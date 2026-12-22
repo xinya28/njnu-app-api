@@ -1,6 +1,6 @@
 # 南师大 App 接口调研与电费小组件（脱敏私有版）
 
-> 整理南京师范大学缴费大厅、一卡通、智慧公寓等 H5 入口中可观察到的接口，并附带一个已脱敏的 Android 电费桌面小组件源码。
+> 整理南京师范大学 App Android 安装包、缴费大厅、一卡通、智慧公寓及网上服务大厅等入口中可观察到的接口与组件面，并附带一个已脱敏的 Android 电费桌面小组件源码。
 > **本项目为个人学习与自用研究整理，与南京师范大学官方无关。**
 
 ## 安全与使用边界
@@ -27,6 +27,12 @@
 | [data/easytong-h5-modules.json](data/easytong-h5-modules.json) | 一卡通 H5 公开的 17 个功能模块编号与中英文名称 |
 | [data/fee-items.json](data/fee-items.json) | 14 个分类 / 47 个项目的公开编号与名称（已剔除账号信息） |
 | [docs/南师大接口增量调研-2026-12-22.md](docs/南师大接口增量调研-2026-12-22.md) | 本次增量：一卡通签名/匿名白名单、只读复查与智慧公寓索引增强 |
+| [docs/南师大App本体静态分析-2026-12-22.md](docs/南师大App本体静态分析-2026-12-22.md) | 10.1.2 安装包静态面：签名、加固、Manifest、SDK、权限、深链与公开门户线索 |
+| [api/app-surface.json](api/app-surface.json) | 安装包版本/哈希/签名、组件、权限、深链、Cordova 桥和 SDK 族的脱敏结构化摘要 |
+| [api/campus-portal-endpoints.json](api/campus-portal-endpoints.json) | 网上服务大厅公开前端中的 50 条 POST 接口路径及推定用途 |
+| [api/feedback-h5-endpoints.json](api/feedback-h5-endpoints.json) | App 关联的意见反馈 H5 中静态提取的 5 条接口 |
+| [api/cpdaily-public-endpoints.json](api/cpdaily-public-endpoints.json) | 今日校园 3 个公开租户配置只读接口（匿名验证） |
+| [data/cpdaily-tenant-njnu.json](data/cpdaily-tenant-njnu.json) | 南师大公开租户配置脱敏快照（服务 URL 与公共开关，不含令牌/应用标识） |
 | [scripts/njnu-api.mjs](scripts/njnu-api.mjs) | Node.js 参考脚本：请求体签名、`getLevel`、`getBalance`（不内置凭据） |
 | [electric_widget/](electric_widget/) | 电费桌面小组件 Android 工程源码（脱敏版） |
 | [SECURITY.md](SECURITY.md) | 脱敏范围、未入库材料与验证方法 |
@@ -74,6 +80,14 @@
 
 电子门锁、毕业生餐券、天翼缴费、云马/小富宝等入口摘要见调研文档第 1、6 节；一卡通 H5 已补充为第 2 节；第三方 appid 等标识已隐去。
 
+### 5. App 本体（Android 10.1.2）
+
+- 包名 `com.wisedu.cpdaily.njnu`，版本 `10.1.2`（100102），仅 `arm64-v8a`；安装包大小 126,559,008 字节，SHA-256 `21e651fff71475c626596166fb281c429e564f1fe76340baee67e7ac80c53220`。签名证书 Subject 为 `CN=南师大, O=南京师范大学`。
+- Manifest 有 147 个 activity、34 个 service、10 个 receiver、21 个 provider，实际上报的有效导出组件 28 个；声明 74 条权限（71 个唯一）；有 31 个 Cordova/WebView 桥 feature。
+- 真实业务 DEX 被 `s.h.e.l.l.*` 壳保护，包内只有一个 13,876 字节的壳 `classes.dex`；需运行时才能恢复的业务代码、未做动态脱壳。可读取面包括 Manifest、资源、Cordova 配置、原生库和公开 H5。
+- 通过南师大公开租户配置定位到[网上服务大厅](https://njnu.campusphere.net/wec-amp-portal/login.html)、统一认证、一卡通、消息与意见反馈入口。网上服务大厅公开脚本中静态提取 50 条 POST 接口；意见反馈 H5 中 5 条；今日校园公开配置 3 条 GET（均已匿名验证）。门户 `/school/getSchoolInfo` 也匿名可读，个人任务/消息等接口未调用。
+- 详见 [App 本体静态分析报告](docs/南师大App本体静态分析-2026-12-22.md) 与 [api/app-surface.json](api/app-surface.json)。Manifest 内嵌的第三方 SDK Key/Secret 与应用标识值均未入库。
+
 ## 快速使用
 
 需要 Node.js 18+（自带 `fetch`、`crypto`）。签名盐值不要写入仓库，只在当前 shell 中设置：
@@ -106,4 +120,4 @@ sh build.sh
 
 ## 验证与脱敏
 
-这个仓库是从迁移包新建的脱敏归档，没有导入原始 Git 历史；原始抓包、H5 产物、APK、密钥库与含个人信息的响应未纳入任何提交。2026-12-22 又复查了公开 H5：只保存静态分析出的接口目录、少量匿名只读结果与公开模块名称；原始 bundle、配置、第三方标识和会话数据均未入库。具体移除项与复核方法见 [SECURITY.md](SECURITY.md)。
+这个仓库是从迁移包新建的脱敏归档，没有导入原始 Git 历史；原始抓包、H5 产物、APK、密钥库与含个人信息的响应未纳入任何提交。2026-12-22 又复查了公开 H5 及 App 安装包本体：只保存静态分析出的接口目录、组件/SDK 摘要、少量匿名只读结果与公开配置字段；原始 bundle、APK/解包文件、第三方 Key/Secret、令牌和会话数据均未入库。具体移除项与复核方法见 [SECURITY.md](SECURITY.md)。

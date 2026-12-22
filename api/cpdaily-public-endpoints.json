@@ -1,0 +1,36 @@
+{
+  "title": "今日校园（CampusHoy）公开租户配置接口",
+  "retrievedOn": "2026-12-22",
+  "purpose": "南师大 App 的学校/门户配置线索；用于确认 App 绑定的学校、CAS 与门户入口地址。",
+  "notes": [
+    "以下均为匿名 GET，未带 Cookie、token 或用户标识；只记录公开配置。",
+    "tenant/info 响应含访问令牌类字段（如 msgAccessToken）。值未入库、未使用；详见 data/cpdaily-tenant-njnu.json 的脱敏说明。",
+    "campus 平台接口可能随版本变化；不使用这些接口查询个人任务、消息或用户资料。"
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "url": "https://mobile.campushoy.com/v6/config/guest/tenant/list",
+      "purpose": "获取平台公开的学校/租户列表",
+      "verification": "verified-anonymous",
+      "observed": "HTTP 200；errCode=0；data 为 3012 条学校记录",
+      "anonymousAllowed": true
+    },
+    {
+      "method": "GET",
+      "url": "https://mobile.campushoy.com/v6/config/guest/tenant/info?ids=njnu",
+      "purpose": "按学校 id 获取公开租户配置（南师大 id=njnu）",
+      "verification": "verified-anonymous",
+      "observed": "HTTP 200；errCode=0；data 1 条；本仓库仅保存脱敏后的 11 个服务 URL 与 20 个公开开关",
+      "anonymousAllowed": true
+    },
+    {
+      "method": "GET",
+      "url": "https://static.campushoy.com/apicache/tenantListSort",
+      "purpose": "获取按地区/分组组织的公开学校目录静态缓存",
+      "verification": "verified-anonymous",
+      "observed": "HTTP 200；data 为 26 个分组；仅取结构用于核对，不保存完整学校目录",
+      "anonymousAllowed": true
+    }
+  ]
+}

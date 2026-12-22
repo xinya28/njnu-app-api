@@ -1,7 +1,7 @@
 # 南师大 App（南京师范大学）能力调研与接口整理（脱敏版）
 
 > 目的：把「南师大 App / 智慧公寓 / 缴费大厅」里能捞出来的功能、接口、参数、签名规则和现有小组件工程整理成一份可迁移文档，方便在 dsh 上继续做。
-> 整理时间：2026-12-21，2026-12-22 增量补充（见第 11 节）。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
+> 整理时间：2026-12-21，2026-12-22 增量补充（见第 11、12 节）。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
 
 ---
 
@@ -389,3 +389,14 @@ adb install -r build/ElectricWidget.apk
 - [api/dormitory-endpoints.json](../api/dormitory-endpoints.json) 补充客户端键名（1083 条）、调用点观测方法（22 条）与参数名线索（16 条）；全部仍为静态未逐一验证。
 
 完整过程、安全边界与未调用清单见 [南师大接口增量调研（2026-12-22）](南师大接口增量调研-2026-12-22.md)。
+
+---
+
+## 12. 2026-12-22 增量：南师大 App Android 安装包静态面
+
+- 对象：`com.wisedu.cpdaily.njnu` 10.1.2（100102），安装包 126,559,008 字节，MD5 `c76191e580c24e40db3d4007ee42d03a`，SHA-256 `21e651fff71475c626596166fb281c429e564f1fe76340baee67e7ac80c53220`；签名证书 Subject 为 `CN=南师大, O=南京师范大学`，SHA-256 `20:58:41:11:…:36:07:2F`。
+- 安装包只有一个 13,876 字节的壳 `classes.dex`（`s.h.e.l.l.A/C/N/S`）；Manifest 的 Application 与 AppComponentFactory 指向壳；`assets/ijiami.*`、`alauncher.dat`、`ijm_lib` 等载荷高熵且不含明文类名。真实业务 DEX 无法静态读取，本次未做运行时脱壳。
+- Manifest 可见：147 activity、1 activity-alias、34 service、10 receiver、21 provider，有效导出 28 个；74 条权限声明（71 个唯一）；15 条去重 intent data 规则；31 个 Cordova feature；全局 cleartext 允许。完整脱敏摘要与 SDK/权限列表见 [api/app-surface.json](../api/app-surface.json)。
+- 通过今日校园公开租户接口确认南师大入口（统一认证 `authserver.nnu.edu.cn`、服务大厅 `njnu.campusphere.net/wec-amp-portal/`、ehallapp 一卡通入口、反馈页等）；原文中的令牌/应用标识字段不入库。脱敏快照见 [data/cpdaily-tenant-njnu.json](../data/cpdaily-tenant-njnu.json)。
+- 新增接口线索：网上服务大厅公开前端 50 条 POST 路径（[api/campus-portal-endpoints.json](../api/campus-portal-endpoints.json)）、反馈 H5 5 条（[api/feedback-h5-endpoints.json](../api/feedback-h5-endpoints.json)）、今日校园公开配置 3 条 GET（[api/cpdaily-public-endpoints.json](../api/cpdaily-public-endpoints.json)）。门户 `POST /school/getSchoolInfo` 匿名实测成功，其余个人/写接口未调用。
+- Manifest 中第三方 SDK 的 Key/AppSecret/AppID 实际值均隐藏；只保留字段名作为安全提示。完整说明见 [南师大App本体静态分析（2026-12-22）](南师大App本体静态分析-2026-12-22.md)。

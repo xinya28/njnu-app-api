@@ -1,0 +1,302 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "南京师范大学一卡通 H5 匿名只读接口（脱敏）",
+    "version": "1.0.0",
+    "description": "仅描述 2026-12-22 无登录态、仅按前端公开规则签名后实测成功的 3 个只读接口：/GetSysParams、/GetRandomNumberNew、/queryH5ModuleInfo。其他一卡通接口需要会话 etToken，不在本规范内。接口并非学校官方文档，可能随时变更。"
+  },
+  "servers": [
+    {
+      "url": "http://apppay.njnu.edu.cn:81/easytong_app",
+      "description": "一卡通 H5 后端（HTTP 明文）"
+    }
+  ],
+  "tags": [
+    {
+      "name": "一卡通匿名只读接口",
+      "description": "前端匿名白名单内的只读接口；无需 Cookie 或 etToken"
+    }
+  ],
+  "paths": {
+    "/GetRandomNumberNew": {
+      "post": {
+        "tags": [
+          "一卡通匿名只读接口"
+        ],
+        "summary": "获取 8 位数字随机数",
+        "description": "2026-12-22 匿名实测通过：HTTP 200，code=1，random 为 8 位数字字符串。前端将该随机数用于登录口令加密；本规范只记录匿名读取行为，不提供登录或口令处理能力。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymousFormEnvelope"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200；服务端实际返回 Content-Type: text/html;charset=utf-8，但正文是 JSON。code 为数字 1 表示成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RandomNumberResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/GetSysParams": {
+      "post": {
+        "tags": [
+          "一卡通匿名只读接口"
+        ],
+        "summary": "获取系统公共参数",
+        "description": "2026-12-22 匿名实测通过：HTTP 200，code=1。返回登录选项、版本号、短信开关和一卡通入口列表等公共配置；不含调用者个人资料。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymousFormEnvelope"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200；服务端实际返回 Content-Type: text/html;charset=utf-8，但正文是 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SysParamsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/queryH5ModuleInfo": {
+      "post": {
+        "tags": [
+          "一卡通匿名只读接口"
+        ],
+        "summary": "查询 H5 功能模块列表",
+        "description": "2026-12-22 匿名实测通过：HTTP 200，code=1，moduleInfo 有 34 条中英文模块记录，对应 17 个模块编号（04401–04417）。字典只读，不含用户信息；已抽取公开模块名称到 data/easytong-h5-modules.json。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymousFormEnvelope"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "HTTP 200；服务端实际返回 Content-Type: text/html;charset=utf-8，但正文是 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModuleInfoResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnonymousFormEnvelope": {
+        "type": "object",
+        "description": "匿名白名单接口的通用表单字段。Time 为 yyyyMMddhhmmss 格式；匿名接口的 Sign=MD5(按 key 排序把各值转字符串后依次加 |；本接口只有 Time，因此为 MD5(Time + \"|\"))。ContentType 在签名计算之后加入，不参与签名。",
+        "required": [
+          "Time",
+          "Sign",
+          "ContentType"
+        ],
+        "properties": {
+          "Time": {
+            "type": "string",
+            "pattern": "^[0-9]{14}$",
+            "example": "20260101000000",
+            "description": "请求时间 yyyyMMddHHmmss"
+          },
+          "Sign": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "example": "00000000000000000000000000000000",
+            "description": "匿名白名单：MD5 小写 hex；不带盐值或 token"
+          },
+          "ContentType": {
+            "type": "string",
+            "enum": [
+              "application/json"
+            ],
+            "description": "固定字段，在签名后添加，不参与 Sign"
+          }
+        }
+      },
+      "SignedApiResponse": {
+        "type": "object",
+        "required": [
+          "code",
+          "msg"
+        ],
+        "properties": {
+          "code": {
+            "type": "integer",
+            "example": 1,
+            "description": "数字 1 成功；其他值可能为业务或鉴权错误"
+          },
+          "msg": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "integer"
+              }
+            ],
+            "example": "操作成功"
+          }
+        },
+        "additionalProperties": true
+      },
+      "RandomNumberResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SignedApiResponse"
+          },
+          {
+            "type": "object",
+            "required": [
+              "random"
+            ],
+            "properties": {
+              "random": {
+                "type": "string",
+                "pattern": "^[0-9]{8}$",
+                "description": "8 位随机数字字符串，每次调用不同"
+              }
+            }
+          }
+        ]
+      },
+      "SysParamsResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SignedApiResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string",
+                "example": "5.1.20.1130",
+                "description": "系统版本"
+              },
+              "onlyPhoneNum": {
+                "type": "string",
+                "description": "手机号登录相关开关字符串"
+              },
+              "isPhoneLogin": {
+                "type": "integer",
+                "description": "手机号登录开关"
+              },
+              "isSMSEnable": {
+                "type": "integer",
+                "description": "短信开关"
+              },
+              "isScp": {
+                "type": "string",
+                "description": "业务开关字符串"
+              },
+              "crossUseMode": {
+                "type": "integer",
+                "description": "跨校区/跨单位使用模式"
+              },
+              "list": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "epId": {
+                      "type": "integer"
+                    },
+                    "epName": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "description": "一卡通入口配置列表"
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      },
+      "ModuleInfoResponse": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SignedApiResponse"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "allowFaceUpload": {
+                "type": "string",
+                "description": "人脸采集开关字符串"
+              },
+              "periodOfValidity": {
+                "type": "string",
+                "description": "有效期配置，本次实测为空字符串"
+              },
+              "moduleInfo": {
+                "type": "array",
+                "description": "每个模块按中文/英文语言各一条记录；字段按公开返回保留结构说明",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "moduleCode": {
+                      "type": "string",
+                      "example": "04401"
+                    },
+                    "moduleName": {
+                      "type": "string",
+                      "example": "钱包互转"
+                    },
+                    "language": {
+                      "type": "string",
+                      "example": "1",
+                      "description": "1 中文、2 English"
+                    },
+                    "isUse": {
+                      "type": "string"
+                    },
+                    "lnk": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        ]
+      }
+    }
+  }
+}

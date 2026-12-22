@@ -2,8 +2,8 @@
   "openapi": "3.0.3",
   "info": {
     "title": "南京师范大学缴费大厅只读接口（脱敏）",
-    "version": "1.0.0",
-    "description": "仅描述已在 Android 真机上匿名实测通过的 5 个只读接口。所有接口均为 POST JSON，请求体需带 time 与 sign；签名盐值不随仓库分发，本地运行时由环境变量 NNU_SIGN_SECRET 注入。详细算法见 docs/南师大App能力调研.md。写操作不属于本规范范围。"
+    "version": "1.1.0",
+    "description": "仅描述匿名实测成功的 7 个只读接口：前 5 个来自原始 Android 真机调研；/query/dictType/get 与 /query/feeListApp/getConditionCol 为 2026-12-22 未登录 HTTP 复查新增。所有接口均为 POST JSON，请求体需带 time 与 sign；签名盐值不随仓库分发，本地运行时由环境变量 NNU_SIGN_SECRET 注入。详细算法见 docs/南师大App能力调研.md。写操作不属于本规范范围。"
   },
   "servers": [
     {
@@ -14,7 +14,7 @@
   "tags": [
     {
       "name": "缴费大厅已实测只读接口",
-      "description": "无需登录，仅需请求体签名"
+      "description": "无需登录；仅需请求体签名（其中后两个只读接口在 2026-12-22 复查成功）"
     }
   ],
   "paths": {
@@ -308,6 +308,118 @@
           }
         }
       }
+    },
+    "/query/dictType/get": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "按数字类型编号查询字典项",
+        "description": "2026-12-22 匿名实测：typeNum=50、languageRecNum=\"1\" 或 \"2\" 均返回 code=\"1\"。typeNum=50 为发票性质，dictDTOList 返回普通发票、成品油发票、机动车专票。注意 languageRecNum 必须是前端数字语言码 1/2；传 zh 会产生服务端 parseInt error (HTTP 500)。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "typeNum": {
+                        "type": "integer",
+                        "description": "字典类型编号；本次只验证了 50（发票性质）",
+                        "example": 50
+                      },
+                      "languageRecNum": {
+                        "type": "string",
+                        "enum": [
+                          "1",
+                          "2"
+                        ],
+                        "description": "1 中文、2 English；不要传 zh",
+                        "example": "1"
+                      }
+                    },
+                    "required": [
+                      "typeNum",
+                      "languageRecNum"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DictTypeResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/query/feeListApp/getConditionCol": {
+      "post": {
+        "tags": [
+          "缴费大厅已实测只读接口"
+        ],
+        "summary": "查询清单缴费项目的表单列/筛选条件定义",
+        "description": "2026-12-22 匿名实测：itemNum=494（微专业费）与 551（自考实践缴费-2612）返回 code=\"1\" 和 data.templateDetailDTOlist（本次 5 个列定义）；itemNum=30、490 返回 data={}，即该接口对无清单模板的项目没有可用列。返回的是模板配置，不是实际缴费记录。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/SignedEnvelope"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "itemNum": {
+                        "type": "string",
+                        "description": "清单缴费项目编号；示例 494 为“微专业费”",
+                        "example": "494"
+                      },
+                      "languageRecNum": {
+                        "type": "string",
+                        "description": "语言；本次实测 zh",
+                        "example": "zh"
+                      }
+                    },
+                    "required": [
+                      "itemNum",
+                      "languageRecNum"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "统一 JSON 响应；code 为字符串 \"1\" 表示成功。itemNum=494/551 时 data 含模板列定义。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeeListConditionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -356,6 +468,154 @@
         "required": [
           "code"
         ]
+      },
+      "DictTypeResponse": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "1"
+          },
+          "msg": {
+            "type": "string",
+            "example": "操作成功！"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "typeNum": {
+                "type": "string",
+                "example": "50"
+              },
+              "languageRecNum": {
+                "type": "string",
+                "example": "1"
+              },
+              "typeName": {
+                "type": "string",
+                "example": "发票性质"
+              },
+              "canModify": {
+                "type": "string",
+                "example": "0"
+              },
+              "remark": {
+                "type": "string"
+              },
+              "dictDTOList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "typeNum": {
+                      "type": "string"
+                    },
+                    "dictNum": {
+                      "type": "string"
+                    },
+                    "languageRecNum": {
+                      "type": "string"
+                    },
+                    "dictCode": {
+                      "type": "string"
+                    },
+                    "dictName": {
+                      "type": "string"
+                    },
+                    "remark": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "FeeListConditionResponse": {
+        "type": "object",
+        "required": [
+          "code",
+          "data"
+        ],
+        "additionalProperties": true,
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "1"
+          },
+          "msg": {
+            "type": "string",
+            "example": "操作成功！"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "templateNum": {
+                "type": "string",
+                "description": "模板编号"
+              },
+              "epId": {
+                "type": "string"
+              },
+              "templateName": {
+                "type": "string"
+              },
+              "sortId": {
+                "type": "string"
+              },
+              "recFlag": {
+                "type": "string"
+              },
+              "itemNum": {
+                "type": "string",
+                "description": "部分项目返回"
+              },
+              "templateDetailDTOlist": {
+                "type": "array",
+                "description": "公开表单列定义；不同项目数量与字段不同",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "templateNum": {
+                      "type": "string"
+                    },
+                    "col": {
+                      "type": "string"
+                    },
+                    "sortId": {
+                      "type": "string"
+                    },
+                    "dictName": {
+                      "type": "string",
+                      "description": "列显示名，如姓名、学号/工号、课程名称"
+                    },
+                    "dictNum": {
+                      "type": "string"
+                    },
+                    "dictCode": {
+                      "type": "string",
+                      "description": "列编码，如 user_name、stu_num、col14"
+                    },
+                    "remark": {
+                      "type": "string",
+                      "description": "模板标志位配置"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       }
     }
   }

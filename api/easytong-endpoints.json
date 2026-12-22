@@ -1,0 +1,1424 @@
+{
+  "title": "南京师范大学一卡通 H5（easytong_webapp）接口清单（静态提取）",
+  "generatedAt": "2026-12-22",
+  "baseUrl": "http://apppay.njnu.edu.cn:81/easytong_app",
+  "frontendEntry": "http://apppay.njnu.edu.cn:81/easytong_webapp/",
+  "source": {
+    "mainBundle": "static/js/app.8ab37043309027f0f995.js",
+    "mainBundleSha256": "3c7fe988be491015a22f9f2c0061555f57cdc972f5d3154f28b43554dee32cc0",
+    "configuredVersion": "5.1.20.1130-20260901",
+    "note": "从公开 H5 静态资源提取；原始 bundle、配置中的第三方标识和用户会话 token 均未纳入仓库。"
+  },
+  "request": {
+    "method": "POST",
+    "contentType": "application/x-www-form-urlencoded",
+    "transportHeaders": [
+      "h5Req: Y"
+    ],
+    "fields": [
+      "Time",
+      "Sign",
+      "ContentType=application/json 及业务字段"
+    ],
+    "encoding": "字段值经 URL 编码后提交；ContentType 字段在签名计算之后加入。"
+  },
+  "signing": {
+    "timeFormat": "yyyymmddHHmmss",
+    "steps": [
+      "把业务字段与 Time 放入同一对象（没有 Time 时补当前本地时间）。",
+      "按 key 字典序排序，把非空字符串化后的值依次加 | 拼接。",
+      "优先按接口名最后一段做不区分大小写的匿名白名单匹配。",
+      "命中白名单：Sign=MD5(拼接串)。未命中：Sign=MD5(拼接串 + 当前会话 etToken)。",
+      "添加 Sign、ContentType 后以 application/x-www-form-urlencoded 发送；非匿名调用在请求头带 Authorization（会话 token）。"
+    ],
+    "notes": [
+      "本仓库不提供 etToken，也不包含任何登录口令、验证码或用户标识。",
+      "仅白名单中的三个只读接口由本仓库做了匿名实测；其余条目未逐一验证。",
+      "接口名称、中文用途由 URL 常量名和调用点推定，并非学校官方文档。"
+    ]
+  },
+  "summary": {
+    "exportedUrlConstants": 125,
+    "uniquePaths": 124,
+    "anonymousAllowlistNames": 11,
+    "anonymousAllowlistPathsObserved": 10,
+    "verifiedAnonymousPaths": 3,
+    "allowlistNamesWithoutExportedPath": [
+      "AccountLogin"
+    ]
+  },
+  "endpoints": [
+    {
+      "path": "/ApplyForCard",
+      "constants": [
+        "URL_APPLYFORCARD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "申请领卡（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/ApplyWithdraw",
+      "constants": [
+        "URL_APPLYWITHDRAW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "提交提现申请（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/BankTransfer",
+      "constants": [
+        "URL_BANKTRANSFER"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "银行卡转账（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/CardTransferByPercode",
+      "constants": [
+        "URL_CARDTRANSFERBYPERCODE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "按个人编号办理卡间/账户转账（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/checkBindStatus",
+      "constants": [
+        "URL_CHECKBINDSTATUS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "检查绑定状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/CheckMsgCodeAndSavePhoneNum",
+      "constants": [
+        "URL_CHECKMSGCODEANDSAVEPHONENUM"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "校验短信验证码并保存手机号（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/CheckPwdAnswer",
+      "constants": [
+        "URL_CHECKPWDANSWER"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "校验密保问题答案",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/CloseValve",
+      "constants": [
+        "URL_CLOSEVALVE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "关闭水阀（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/CommitAdvice",
+      "constants": [
+        "URL_COMMITADVICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与反馈",
+      "purpose": "提交意见或建议（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/compareAccPhoto",
+      "constants": [
+        "URL_COMPAREACCPHOTO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "比对人脸/账户照片",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/deleteRelation",
+      "constants": [
+        "URL_DELETERELATION"
+      ],
+      "anonymousAllowlist": false,
+      "category": "亲属关系",
+      "purpose": "删除亲属关系（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetReqAccChangeStatus",
+      "constants": [
+        "URL_DETREQACCCHANGESTATUS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "查询账号资料变更申请状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/doorRecordEvent",
+      "constants": [
+        "URL_DOORRECORDEVENT"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "记录门禁事件（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccCardInfo",
+      "constants": [
+        "URL_GETACCCARDINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取账户的卡片信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccCardInfoForDev",
+      "constants": [
+        "URL_GETACCCARDINFOFORDEV"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取设备场景下的账户卡片信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccChangeRange",
+      "constants": [
+        "URL_GETACCCHANGERANGE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取可修改的账户资料范围",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccInfo",
+      "constants": [
+        "URL_GETACCINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取账号/账户信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/AccInfo3Des",
+      "constants": [
+        "URL_GETACCINFO3DES"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取 3DES 加密的账户信息（敏感数据）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccNum3Des",
+      "constants": [
+        "URL_GETACCNUM3DES"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取 3DES 加密的账号（敏感数据）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccountLoginSet",
+      "constants": [
+        "URL_GETACCOUNTLOGINSET"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取账号登录设置",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccPhoto",
+      "constants": [
+        "URL_GETACCPHOTO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "获取账户照片（敏感数据）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAccRechargeAuthority",
+      "constants": [
+        "URL_GETACCRECHARGEAUTHORITY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "查询账户充值权限",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAddressForDevice",
+      "constants": [
+        "URL_GETADDRESSFORDEVICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "获取设备地址信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAdvice",
+      "constants": [
+        "URL_GETADVICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与反馈",
+      "purpose": "获取意见/建议详情",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAppId",
+      "constants": [
+        "URL_GETAPPID"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "获取前端配置用 AppId",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetAuditingRecord",
+      "constants": [
+        "URL_GETAUDITINGRECORD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "获取审核记录",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetBankTransferWallet",
+      "constants": [
+        "URL_GETBANKTRANSFERWALLET"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取可用于银行卡转账的钱包信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetBindedBankCard",
+      "constants": [
+        "URL_GETBINDEDBANKCARD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取已绑定银行卡",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetBroadcastAffix",
+      "constants": [
+        "URL_GETBROADCASTAFFIX"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与反馈",
+      "purpose": "获取通知公告附件",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetBuildingInfoByAreaNo",
+      "constants": [
+        "URL_GETBUILDINGINFOBYAREANO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "按区域编号获取楼栋信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetBusinessPhoto",
+      "constants": [
+        "URL_GETBUSINESSPHOTO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "获取业务照片",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCaptcha",
+      "constants": [
+        "URL_GETCAPTCHA"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取验证码",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCardCls",
+      "constants": [
+        "URL_GETCARDCLS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取卡片类型列表",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCardPackageInfo",
+      "constants": [
+        "URL_GETCARDPACKAGEINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取卡套餐/卡包信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCardPic",
+      "constants": [
+        "URL_GETCARDPIC"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取卡面图片",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCardPickNotice",
+      "constants": [
+        "URL_GETCARDPICKNOTICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "获取领卡通知",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCheckResult",
+      "constants": [
+        "URL_GETCHECKRESULT"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "查询核验结果",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetCloseValve",
+      "constants": [
+        "URL_GETCLOSEVALVE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "查询关阀状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetConsumeAuthority",
+      "constants": [
+        "URL_GETCONSUMEAUTHORITY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "查询消费权限",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetConsumptionDetail",
+      "constants": [
+        "URL_GETCONSUMPTIONDETAIL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "按交易流水号查询消费明细",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetDealSum",
+      "constants": [
+        "URL_GETDEALSUM"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "获取交易汇总",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetDoorAuthority",
+      "constants": [
+        "URL_GETDOORAUTHORITY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "查询门禁权限",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetEPs",
+      "constants": [
+        "URL_GETEPS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "分页获取可领卡商户/网点列表",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetEventRecord",
+      "constants": [
+        "URL_GETEVENTRECORD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "获取事件记录",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getFacePhotoState",
+      "constants": [
+        "URL_GETFACEPHOTOSTATE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "获取人脸照片采集/审核状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/getSysConfig4FaceAduit",
+      "constants": [
+        "URL_GETFACEVERIFY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "获取人脸审核配置",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getH5QRCode",
+      "constants": [
+        "URL_GETH5QRCODE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "获取 H5 二维码",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetH5Url",
+      "constants": [
+        "URL_GETH5URL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "获取 H5 跳转地址",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetQuestionNew",
+      "constants": [
+        "URL_GETIONNEW",
+        "URL_GETQUESTIONNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "获取密保问题（旧调用名）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getIsBankBindByUserID",
+      "constants": [
+        "URL_GETISBANKBINDBYUSERID"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "查询指定用户是否已绑定银行卡",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getIsWXBindByPerCode",
+      "constants": [
+        "URL_GETISWXBINDBYPERCODE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "按人员编号查询是否绑定微信",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetNotice",
+      "constants": [
+        "URL_GETNOTICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与反馈",
+      "purpose": "获取通知公告",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetOpenValve",
+      "constants": [
+        "URL_GETOPENVALVE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "查询开阀状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetOrderByCode",
+      "constants": [
+        "URL_GETORDERBYCODE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "按订单编号查询订单",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetOrderByNum",
+      "constants": [
+        "URL_GETORDERBYNUM"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "按订单序号查询订单",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetOtherPayUrl",
+      "constants": [
+        "URL_GETOTHERPAYURL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取其他支付/代充地址",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetPayAccInfoNew",
+      "constants": [
+        "URL_GETPAYACCINFONEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "获取缴费账户信息（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetPayRoll",
+      "constants": [
+        "URL_GETPAYROLL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "获取工资/薪酬记录（按接口名推定）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getPayTypeFromAggregate",
+      "constants": [
+        "URL_GETPAYTYPEFROMAGGREGATE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "查询聚合支付渠道/充值方式",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetPendingFeeListNew",
+      "constants": [
+        "URL_GETPENDINGFEELISTNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "获取待缴费清单（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetPendingItemH5New",
+      "constants": [
+        "URL_GETPENDINGITEMH5NEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "H5 获取待缴费项目（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetPendingItemNew",
+      "constants": [
+        "URL_GETPENDINGITEMNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "获取待缴费项目（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetRandomNumber",
+      "constants": [
+        "URL_GETRANDOMNUMBER"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "获取随机数（用于登录口令加密）",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内但未调用；其新版已匿名验证。"
+    },
+    {
+      "path": "/GetRandomNumberNew",
+      "constants": [
+        "URL_GETRANDOMNUMBERNUM"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "获取新版随机数（用于登录口令加密）",
+      "authHint": "anonymous-allowlist",
+      "verification": "verified-anonymous"
+    },
+    {
+      "path": "/GetDealRec",
+      "constants": [
+        "URL_GETREALREC"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "获取交易流水",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetRechargeDetail",
+      "constants": [
+        "URL_GETRECHARGEDETAIL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "按流水号获取充值明细",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetRechargeLimit",
+      "constants": [
+        "URL_GETRECHARGELIMIT"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "查询充值限额",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetRoomInfo",
+      "constants": [
+        "URL_GETROOMINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "获取房间信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetSelfTransferParams",
+      "constants": [
+        "URL_GETSELFTRANSFERPARAMS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取钱包互转参数",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getShFftPayInfo",
+      "constants": [
+        "URL_GETSHFFTPAYINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取第三方充值支付参数",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetSignableBank",
+      "constants": [
+        "URL_GETSIGNABLEBANK"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取可签约银行列表",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetSubsidyDetail",
+      "constants": [
+        "URL_GETSUBSIDYDETAIL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "按流水号获取补贴明细",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetSysParams",
+      "constants": [
+        "URL_GETSYSPARAMS"
+      ],
+      "anonymousAllowlist": true,
+      "category": "通知与系统",
+      "purpose": "获取系统公共配置",
+      "authHint": "anonymous-allowlist",
+      "verification": "verified-anonymous"
+    },
+    {
+      "path": "/GetTicketSign",
+      "constants": [
+        "URL_GETTICKETSIGN"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "获取微信 JS-SDK 签名",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetTransferDetail",
+      "constants": [
+        "URL_GETTRANSFERDETAIL"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "按流水号获取转账明细",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetTransferInWallet",
+      "constants": [
+        "URL_GETTRANSFERINWALLET"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取可转入钱包列表",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetTransferOutWallet",
+      "constants": [
+        "URL_GETTRANSFEROUTWALLET"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取可转出钱包列表",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetTransferOutWalletNew",
+      "constants": [
+        "URL_GETTRANSFEROUTWALLETNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "获取可转出钱包列表（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetTransTypeFeeNum",
+      "constants": [
+        "URL_GETTRANSTYPEFEENUM"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "获取交易类型及对应笔数",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetWalletInfo",
+      "constants": [
+        "URL_GETWALLETINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "获取钱包信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetWalletMoney",
+      "constants": [
+        "URL_GETWALLETMONEY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "获取钱包余额",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetWaterDevice",
+      "constants": [
+        "URL_GETWATERDEVICE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "获取水控设备信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetWithdrawStatus",
+      "constants": [
+        "URL_GETWITHDRAWSTATUS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "交易与账单",
+      "purpose": "按提现流水号查询提现状态",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/GetWorkWallet",
+      "constants": [
+        "URL_GETWORKWALLET"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "查询水控设备工作钱包及余额",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getYMUserByCode",
+      "constants": [
+        "URL_GETYMUSERBYCODE"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "通过 code 获取云马用户信息",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；需要授权 code，未调用。"
+    },
+    {
+      "path": "/getYMUserByCodeNew",
+      "constants": [
+        "URL_GETYMUSERBYCODENEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "通过 code 获取云马用户信息（新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/getYMUserByUserID",
+      "constants": [
+        "URL_GETYMUSERBYUSERID"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "通过用户 ID 获取云马用户信息",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；需要用户标识并返回个人信息，未调用。"
+    },
+    {
+      "path": "/getYMUserByUserIDNew",
+      "constants": [
+        "URL_GETYMUSERBYUSERIDNEW"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "通过用户 ID 获取云马用户信息（新版）",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；需要用户标识并返回个人信息，未调用。"
+    },
+    {
+      "path": "/H5Login",
+      "constants": [
+        "URL_H5LOGIN"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "H5 账号登录（认证操作）",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；属于登录/认证接口，未发送任何账号口令。"
+    },
+    {
+      "path": "/heart",
+      "constants": [
+        "URL_HEART"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "会话心跳",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/hzsunPayByOtherType",
+      "constants": [
+        "URL_HZSUNPAYBYOTHERTYPE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "通过其他支付渠道发起充值（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/insertRelation",
+      "constants": [
+        "URL_INSERTRELATION"
+      ],
+      "anonymousAllowlist": false,
+      "category": "亲属关系",
+      "purpose": "新增亲属关系（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/judgePhotoCompliance",
+      "constants": [
+        "URL_JUDGEPHOTOCOMPLIANCE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "检测上传照片是否合规",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/ModifyAccPassword",
+      "constants": [
+        "URL_MODIFYACCPASSWORD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "修改账号密码（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/OpenValve",
+      "constants": [
+        "URL_OPENVALVE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "门禁、考勤与水控",
+      "purpose": "打开水阀（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/PasswordProtect",
+      "constants": [
+        "URL_PASSWORDPROTECT"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "设置密保/密码保护（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/PayFeeItemNew",
+      "constants": [
+        "URL_PAYFEEITEMNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "发起项目缴费（写操作，新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/PayFeeListNew",
+      "constants": [
+        "URL_PAYFEELISTNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "缴费与订单",
+      "purpose": "发起清单缴费（写操作，新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/queryAddAccPhoto",
+      "constants": [
+        "URL_QUERYADDACCPHOTO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "查询是否可添加账户照片",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/cardClient/queryCountry",
+      "constants": [
+        "URL_QUERYCOUNTRY"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "查询国家/地区字典",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/queryFftBalance",
+      "constants": [
+        "URL_QUERYFFTBALANCE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "查询 FFT 余额（接口名直译）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/queryFftRecharge",
+      "constants": [
+        "URL_QUERYFFTRECHARGE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "钱包与余额",
+      "purpose": "FFT 充值（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/queryH5ModuleInfo",
+      "constants": [
+        "URL_QUERYH5MODULEINFO"
+      ],
+      "anonymousAllowlist": true,
+      "category": "通知与系统",
+      "purpose": "获取 H5 功能模块配置",
+      "authHint": "anonymous-allowlist",
+      "verification": "verified-anonymous"
+    },
+    {
+      "path": "/cardClient/queryidtype",
+      "constants": [
+        "URL_QUERYIDTYPE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "查询证件类型字典",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/cardClient/queryNation",
+      "constants": [
+        "URL_QUERYNATION"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "查询民族字典",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/queryRelationShip",
+      "constants": [
+        "URL_QUERYRELATIONSHIP"
+      ],
+      "anonymousAllowlist": false,
+      "category": "亲属关系",
+      "purpose": "查询亲属关系",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/queryRelativesByAccNum",
+      "constants": [
+        "URL_QUERYRELATIVESBYACCNUM"
+      ],
+      "anonymousAllowlist": false,
+      "category": "亲属关系",
+      "purpose": "按账号查询关联亲属",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/cardClient/querySex",
+      "constants": [
+        "URL_QUERYSEX"
+      ],
+      "anonymousAllowlist": false,
+      "category": "通知与系统",
+      "purpose": "查询性别字典",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/RegCampusNetAccNumNew",
+      "constants": [
+        "URL_REGCAMPUSNETACCNUMNEW"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "登记/绑定校园网账号（写操作，新版）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/ReportLost",
+      "constants": [
+        "URL_REPORTLOST"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "卡片挂失（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/ResetAccPassword",
+      "constants": [
+        "URL_RESETACCPASSWORD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "重置账号密码（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/ResetPasswordBySMS",
+      "constants": [
+        "URL_RESETPASSWORDBYSMS"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "通过短信重置密码（写操作）",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；涉及密码重置，未调用。"
+    },
+    {
+      "path": "/ScanToJinRi",
+      "constants": [
+        "URL_SCANTOJINRI"
+      ],
+      "anonymousAllowlist": false,
+      "category": "其他业务",
+      "purpose": "解析扫码场景/今日校园扫码信息",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/SearchEPs",
+      "constants": [
+        "URL_SEARCHEPS"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "搜索可领卡商户/网点",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/SendMsgCode",
+      "constants": [
+        "URL_SENDMSGCODE"
+      ],
+      "anonymousAllowlist": true,
+      "category": "账户与认证",
+      "purpose": "发送短信验证码（有外部副作用）",
+      "authHint": "anonymous-allowlist",
+      "verification": "static-unverified",
+      "note": "匿名白名单内；会发送短信，有外部副作用，未调用。"
+    },
+    {
+      "path": "/SetAccountInfo",
+      "constants": [
+        "URL_SETACCOUNTINFO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "账户与认证",
+      "purpose": "设置/更新账户信息（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/SetDefault",
+      "constants": [
+        "URL_SETDEFAULT"
+      ],
+      "anonymousAllowlist": false,
+      "category": "卡片与账户",
+      "purpose": "设置默认卡（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/SetFacePhotoState",
+      "constants": [
+        "URL_SETFACEPHOTOSTATE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "设置人脸照片状态（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/SignBankCard",
+      "constants": [
+        "URL_SIGNBANKCARD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "银行卡签约（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/unBindCard",
+      "constants": [
+        "URL_UNBINDCARD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "解绑卡片（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/UnsignBankCard",
+      "constants": [
+        "URL_UNSIGNBANKCARD"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "解除银行卡签约（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/bgy/updateRelative",
+      "constants": [
+        "URL_UPDATERELATIVE"
+      ],
+      "anonymousAllowlist": false,
+      "category": "亲属关系",
+      "purpose": "更新亲属关系（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/UploadAccPhoto",
+      "constants": [
+        "URL_UPLOADACCPHOTO"
+      ],
+      "anonymousAllowlist": false,
+      "category": "人脸与账户照片",
+      "purpose": "上传账户/人脸照片（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/WalletTransfer",
+      "constants": [
+        "URL_WALLETTRANSFER"
+      ],
+      "anonymousAllowlist": false,
+      "category": "充值、提现与转账",
+      "purpose": "钱包互转（写操作）",
+      "authHint": "etToken-required",
+      "verification": "static-unverified"
+    }
+  ]
+}

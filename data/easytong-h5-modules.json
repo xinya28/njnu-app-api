@@ -1,0 +1,93 @@
+{
+  "source": "POST http://apppay.njnu.edu.cn:81/easytong_app/queryH5ModuleInfo",
+  "retrievedOn": "2026-12-22",
+  "note": "匿名只读调用成功（HTTP 200、code=1）。该接口按中英文各返回一条模块记录，共 34 条；此处合并为 17 个模块编号并只保留编号与名称，未包含原始返回中的图标、链接或其它配置值。",
+  "moduleCount": 17,
+  "modules": [
+    {
+      "moduleCode": "04401",
+      "nameZh": "钱包互转",
+      "nameEn": "Wallet Transfer"
+    },
+    {
+      "moduleCode": "04402",
+      "nameZh": "挂失解挂",
+      "nameEn": "Lost Card"
+    },
+    {
+      "moduleCode": "04403",
+      "nameZh": "卡户信息",
+      "nameEn": "Card Information"
+    },
+    {
+      "moduleCode": "04404",
+      "nameZh": "余额查询",
+      "nameEn": "Balance"
+    },
+    {
+      "moduleCode": "04405",
+      "nameZh": "拾卡信息",
+      "nameEn": "Card Pick Up"
+    },
+    {
+      "moduleCode": "04406",
+      "nameZh": "我的账单",
+      "nameEn": "My Bill"
+    },
+    {
+      "moduleCode": "04407",
+      "nameZh": "充值",
+      "nameEn": "Deposit"
+    },
+    {
+      "moduleCode": "04408",
+      "nameZh": "用水码",
+      "nameEn": "Domestic Water"
+    },
+    {
+      "moduleCode": "04409",
+      "nameZh": "我的考勤",
+      "nameEn": "Attendance"
+    },
+    {
+      "moduleCode": "04410",
+      "nameZh": "提现",
+      "nameEn": "Withdraw"
+    },
+    {
+      "moduleCode": "04411",
+      "nameZh": "生活缴费",
+      "nameEn": "Payment"
+    },
+    {
+      "moduleCode": "04412",
+      "nameZh": "通知公告",
+      "nameEn": "Notice"
+    },
+    {
+      "moduleCode": "04413",
+      "nameZh": "意见反馈",
+      "nameEn": "Feedback"
+    },
+    {
+      "moduleCode": "04414",
+      "nameZh": "理财钱包",
+      "nameEn": "Fortune"
+    },
+    {
+      "moduleCode": "04415",
+      "nameZh": "在线订餐",
+      "nameEn": "Smart Restaurant"
+    },
+    {
+      "moduleCode": "04416",
+      "nameZh": "二维码",
+      "nameEn": "QR Code"
+    },
+    {
+      "moduleCode": "04417",
+      "nameZh": "缴费大厅",
+      "nameEn": "Payment Hall"
+    }
+  ]
+}

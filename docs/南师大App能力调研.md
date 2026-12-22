@@ -1,7 +1,7 @@
 # 南师大 App（南京师范大学）能力调研与接口整理（脱敏版）
 
 > 目的：把「南师大 App / 智慧公寓 / 缴费大厅」里能捞出来的功能、接口、参数、签名规则和现有小组件工程整理成一份可迁移文档，方便在 dsh 上继续做。
-> 整理时间：2026-12-21。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
+> 整理时间：2026-12-21，2026-12-22 增量补充（见第 11 节）。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
 
 ---
 
@@ -11,7 +11,7 @@
 |---|---|---|---|---|
 | **缴费大厅（payment_webapp）** | `http://apppay.njnu.edu.cn:7081` | **不需要登录**（只要 `time` + `sign`） | 查全部缴费项目、查任意电费房间的地址树、**查任意房间剩余电量**、查项目详情、查/发起缴费单等（部分写操作需要 h5Token/accNum） | ✅ 实测可用 |
 | 智慧公寓（wxweb H5，原「智慧公寓/在线缴费」） | `http://apppay.njnu.edu.cn:83/wxweb/` | 需要 App 内 SSO token（`h5Token`/personId） | 学生水电信息、账单、抄表读数、报修、晚归、水电退费等 1106 个去重 `adornUrl` 路径组合 | ⚠️ 未登录时 302 跳 `hoyOauth`；App 内 token 曾提示「该账号已在其它地方登录」，此路当前不通 |
-| 一卡通（easytong） | `http://apppay.njnu.edu.cn:81/easytong_webapp/`、`http://202.119.107.126/easytong_app` | 需要一卡通账号 | 卡户信息、挂失、门禁记录、校园码、缴费大厅入口等 | 仅从 H5 配置里捞到入口，未深入 |
+| 一卡通（easytong） | `http://apppay.njnu.edu.cn:81/easytong_webapp/`，后端基址 `http://apppay.njnu.edu.cn:81/easytong_app` | 多数接口需要会话 `etToken`；少量白名单接口匿名 | 卡户、钱包、充值/提现、交易、门禁/水控、人脸、通知等 | 2026-12-22 已静态整理 124 条路径；3 个匿名只读接口实测通过，见第 11 节 |
 | 电子门锁 | `http://apppay.njnu.edu.cn:18081/redirect/mobile/cas/sso` | CAS SSO | 电子门锁 | 仅入口 |
 | 毕业生餐券 | `http://apppay.njnu.edu.cn:19093/uetplatform/simple/login?tenantCode=nsd` | 登录 | 餐券 | 仅入口 |
 | 天翼缴费 | `http://apppay.njnu.edu.cn:4001/APP_PAY/sso.jsp` | SSO | 天翼缴费 | 仅入口 |
@@ -219,6 +219,7 @@ curl -sS -X POST -H 'Content-Type: application/json; charset=UTF-8' --data-binar
 - 入口：`http://apppay.njnu.edu.cn:83/wxweb/`，从南师大 App「智慧公寓」进来会 302 到 `#/hoyOauth?sqcode=...&appmodule=home&personId=...`（带单点 code）。
 - 前端是 Vue SPA（原始打包脚本约 725KB，未入库）；配置里 base 是 `http://apppay.njnu.edu.cn:83/`，`wxAuthUrl: http://apppay.njnu.edu.cn:83/appsys/wechat/getWxUserInfo`。
 - 请求封装：`$http.adornUrl(path, "appdata"/"appco"/"appsys"/...)`；请求头需要 `token`/登录态（sessionStorage 里的 token，`/sso/exchange` 换 token）。静态提取到 1129 处调用，按 `module + path` 去重后为 **1106 个**组合，清单见 [api/dormitory-adorn-urls.csv](../api/dormitory-adorn-urls.csv)（均未逐一验证）。
+- 2026-12-22 的 AST 再解析补充见 [api/dormitory-endpoints.json](../api/dormitory-endpoints.json)：1083 条有客户端映射键名、22 条能关联到明确的请求方法、16 条提取到静态参数名线索。
 - 电费相关 3 个（从水电模块前端脚本静态提取，原始脚本未入库）：
   - `POST /fee/keanfeeinfo/getKeanStudenUtilitiesInfoByStudentsn`（`appdata`），参数 `personsn=<学号>` → 学生水电信息
   - `POST /fee/keanfeeinfo/getBillByZhnum`，参数 `personsn` → 账单列表
@@ -229,6 +230,8 @@ curl -sS -X POST -H 'Content-Type: application/json; charset=UTF-8' --data-binar
 ---
 
 ## 6. 其它从 App/配置里捞到的入口
+
+> 2026-12-22 已对一卡通 H5 做增量静态分析，得到 125 个 `URL_` 常量（124 条唯一路径）和 3 个匿名只读实测结果；详见第 11 节与 [增量调研文档](南师大接口增量调研-2026-12-22.md)。以下 2026-12-21 的入口记录保留。
 
 从缴费大厅、一卡通、智慧公寓 H5 配置中整理出的 host（原始配置文件未入库）：
 
@@ -359,3 +362,30 @@ adb install -r build/ElectricWidget.apk
 - `queryDetail`（itemNum=30）→ `typeName=仙林学生公寓电控缴费`、`itemName=西区学生公寓电费`、`appName=科通达电控`、`minDealMoney=5.0`、`maxDealMoney=500.0`。
 - `validFeeItem`（itemNum=30）→ `项目校验通过`。
 - 小组件 2.1 在 Android 真机上验证过深/浅色与透明度显示；其签名密钥库与构建产物未入库。
+
+---
+
+## 11. 2026-12-22 增量：一卡通 H5 与只读接口复查
+
+### 11.1 一卡通 H5
+
+- 入口 `http://apppay.njnu.edu.cn:81/easytong_webapp/`，后端基址 `http://apppay.njnu.edu.cn:81/easytong_app`。
+- 从公开主脚本 `static/js/app.8ab37043309027f0f995.js` 解析出 **125 个 `URL_` 常量、124 条唯一路径**；当前配置版本 `5.1.20.1130-20260901`。
+- 调用形式：`POST application/x-www-form-urlencoded`，带 `Time`、`Sign`，请求头 `h5Req: Y`。字段按 key 排序后把字符串化值加 `|` 拼接；匿名白名单路径（按末段不区分大小写匹配）取 `MD5(拼接串)`，其余取 `MD5(拼接串 + 会话 etToken)`。计算后再加入 `Sign` 与 `ContentType=application/json`。
+- 白名单共 11 个名称，在当前 bundle 中命中 10 条导出路径（`AccountLogin` 未找到对应 `URL_` 常量）。仅对 3 个安全只读接口做了匿名实测：`POST /GetSysParams`、`POST /GetRandomNumberNew`、`POST /queryH5ModuleInfo`，均 HTTP 200、`code=1`（数字）；响应头为 `text/html`，正文是 JSON。
+- 全部条目见 [api/easytong-endpoints.json](../api/easytong-endpoints.json)，已验证接口的 OpenAPI 见 [api/easytong.openapi.json](../api/easytong.openapi.json)，公开模块清单见 [data/easytong-h5-modules.json](../data/easytong-h5-modules.json)（17 个模块编号）。
+- 未逐个验证的接口保持 `static-unverified`；没有保存原始 bundle、配置中的第三方标识、token 或个人数据，也没有测试登录、短信、密码、写操作或带用户标识的接口。
+
+### 11.2 缴费大厅复查
+
+- 新增匿名实测成功的只读接口：`POST /query/dictType/get`（`typeNum=50`、`languageRecNum=1/2`，返回 3 个发票性质字典项）与 `POST /query/feeListApp/getConditionCol`（`itemNum=494/551` 返回表单列定义，`itemNum=30/490` 返回空 `data`）。
+- `dictType/get` 的 `languageRecNum` 传 `zh` 会得到 HTTP 500（`parseInt error`），应使用数字语言码 `1`/`2`。
+- 未登录探测：`feeItemTypeApp/list`、`payBookApp/type` 返回 `accessToken不存在`；`queryFeeItemFeeList`（code=-1，验证签名异常）与 `adaptor/thirdParty/getConditionCol`（code=-1，msg=null）标记为 `inconclusive`。未用任何账号信息继续尝试。
+- 更新后的规范共 7 个匿名只读接口，见 [api/payment-hall.openapi.json](../api/payment-hall.openapi.json)。
+
+### 11.3 智慧公寓索引增强
+
+- 当前主脚本 `js/app.9c2fe02b.js` 与迁移包中的 `data/app_wx.js` SHA-256 一致，1106 条路径未变。
+- [api/dormitory-endpoints.json](../api/dormitory-endpoints.json) 补充客户端键名（1083 条）、调用点观测方法（22 条）与参数名线索（16 条）；全部仍为静态未逐一验证。
+
+完整过程、安全边界与未调用清单见 [南师大接口增量调研（2026-12-22）](南师大接口增量调研-2026-12-22.md)。

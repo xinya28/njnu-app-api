@@ -12,7 +12,7 @@
       "响应 code == \"1\" 表示成功，code == \"-1\" 多为签名校验失败。"
     ]
   },
-  "verificationNotes": "仅标注为 verified-anonymous 的接口在真实设备上匿名实测过；其他条目为静态分析结果，未逐一验证。写操作通常需要页面 h5Token 请求头及已登录的 accInfo。",
+  "verificationNotes": "仅标注为 verified-anonymous 的接口已匿名实测成功；其他条目为静态分析或探测未通过。写操作通常需要页面 h5Token 请求头及已登录的 accInfo。2026-12-22 复查：新增两个成功只读接口（feeListApp/getConditionCol、dictType/get）；feeItemTypeApp/list 与 payBookApp/type 返回 accessToken不存在；两个未通过单项探测的接口标记为 inconclusive。未使用任何账号身份字段、Cookie、token 或写接口。",
   "endpointCount": 30,
   "endpoints": [
     {
@@ -44,8 +44,9 @@
       "method": "POST",
       "path": "/query/itemApp/queryFeeItemFeeList",
       "purpose": "项目下待缴费用列表",
-      "anonymousAvailability": "查",
-      "verification": "query-unverified"
+      "anonymousAvailability": "未登录探测未通过（code=-1，验证签名异常）",
+      "verification": "inconclusive",
+      "verificationDetail": "2026-12-22 以 {itemNum:\"30\",languageRecNum:\"zh\"} 探测返回 code=-1、msg=验证签名异常。前端调用点还会带姓名/证件号/学号等身份字段；未使用身份信息重试。"
     },
     {
       "constant": "s",
@@ -84,16 +85,18 @@
       "method": "POST",
       "path": "/query/feeListApp/getConditionCol",
       "purpose": "清单条件列",
-      "anonymousAvailability": "查",
-      "verification": "query-unverified"
+      "anonymousAvailability": "✅ 已匿名实测（itemNum=494/551 返回表单列定义；itemNum=30/490 的 data 为空）",
+      "verification": "verified-anonymous",
+      "verificationDetail": "2026-12-22 未登录 POST（itemNum=494、551，languageRecNum=zh）返回 code=1；data.templateDetailDTOlist 为公开表单列定义，不含实际缴费记录。"
     },
     {
       "constant": "u",
       "method": "POST",
       "path": "/query/feeItemTypeApp/list",
       "purpose": "项目分类列表",
-      "anonymousAvailability": "查",
-      "verification": "query-unverified"
+      "anonymousAvailability": "需登录（实测返回 accessToken不存在）",
+      "verification": "requires-access-token",
+      "verificationDetail": "2026-12-22 未登录 POST {epId:\"1\",languageRecNum:\"zh\",recFlag:\"1\"} 返回 code=-2、msg=accessToken不存在。"
     },
     {
       "constant": "j2",
@@ -116,8 +119,9 @@
       "method": "POST",
       "path": "/adaptor/thirdParty/getConditionCol",
       "purpose": "第三方条件列",
-      "anonymousAvailability": "查",
-      "verification": "query-unverified"
+      "anonymousAvailability": "未登录探测未通过（code=-1，msg=null）",
+      "verification": "inconclusive",
+      "verificationDetail": "2026-12-22 以 {itemNum:\"34\"} 探测返回 code=-1、msg=null；可能依赖其它参数或登录态，未继续尝试。"
     },
     {
       "constant": "O",
@@ -220,8 +224,9 @@
       "method": "POST",
       "path": "/query/payBookApp/type",
       "purpose": "缴费单类型",
-      "anonymousAvailability": "需登录",
-      "verification": "requires-login"
+      "anonymousAvailability": "需登录（实测返回 accessToken不存在）",
+      "verification": "requires-access-token",
+      "verificationDetail": "2026-12-22 未登录 POST {languageRecNum:\"zh\"} 返回 code=-2、msg=accessToken不存在。"
     },
     {
       "constant": "w",
@@ -244,8 +249,9 @@
       "method": "POST",
       "path": "/query/dictType/get",
       "purpose": "字典",
-      "anonymousAvailability": "查",
-      "verification": "query-unverified"
+      "anonymousAvailability": "✅ 已匿名实测（typeNum=50，languageRecNum=1/2）",
+      "verification": "verified-anonymous",
+      "verificationDetail": "2026-12-22 未登录 POST 返回 code=1；typeNum=50 为发票性质（3 项）。languageRecNum 必须用前端数字语言码 1/2；传 zh 会触发 500 parseInt error。"
     },
     {
       "constant": "T",
@@ -255,5 +261,6 @@
       "anonymousAvailability": "需登录",
       "verification": "requires-login"
     }
-  ]
+  ],
+  "lastChecked": "2026-12-22"
 }

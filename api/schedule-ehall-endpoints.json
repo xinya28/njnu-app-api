@@ -1,0 +1,116 @@
+{
+  "title": "南京师范大学课表（ehallapp · wdkbMobile「我的课表（移动）」）接口（脱敏）",
+  "analyzedOn": "2026-12-25",
+  "baseUrl": "http://ehallapp.nnu.edu.cn",
+  "serviceCallback": "http://ehallapp.nnu.edu.cn/jwapp/sys/wdkbMobile/*default/index.do",
+  "auth": {
+    "required": "统一身份认证 CAS 登录后由 ehallapp 颁发会话 Cookie（WebView 内完成）",
+    "transport": "明文 HTTP，仅校园网内可达（也可经系统 VPN 访问）",
+    "requestHeaders": {
+      "Accept": "application/json, text/javascript, */*; q=0.01",
+      "X-Requested-With": "XMLHttpRequest",
+      "Referer": "http://ehallapp.nnu.edu.cn/jwapp/sys/wdkbMobile/",
+      "Cookie": "<ehallapp 登录会话 Cookie>"
+    },
+    "queryNote": "实测请求 URL 会带 ua6R2Qbf 参数（前端生成的会话参数，需从页面取得或在 WebView 内同源 fetch）；仅带 Cookie 直连若被网关拦截，可退回到 WebView 内同源 fetch。",
+    "sessionExpiry": "接口返回 HTML 登录页或 code 非 0/1 时视为会话过期，需要重新走统一认证。"
+  },
+  "response": {
+    "envelope": "{\"code\":\"0\",\"datas\":{\"<接口名，去掉 .do>\":{\"rows\":[...],\"totalSize\":N}}}",
+    "note": "rows 为课程 / 节次 / 学期数据；字段名大写。部分接口把 rows 放在 datas.<key> 下，解析时按请求路径末段（去掉 .do）取 key。"
+  },
+  "endpoints": [
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/cxdqxnxq.do",
+      "method": "GET",
+      "params": [],
+      "purpose": "当前学年学期",
+      "rowsKey": "cxdqxnxq",
+      "fields": {
+        "DM": "学期代码（如 2026-2027-1，实际值随学年变化）",
+        "MC": "学期名称",
+        "XNDM": "学年代码",
+        "XQDM": "学期序号（1/2）"
+      },
+      "verification": "verified-logged-in"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/cxjcsj.do",
+      "method": "GET",
+      "params": [],
+      "purpose": "节次时间表",
+      "rowsKey": "cxjcsj",
+      "fields": {
+        "DM": "节次序号（整数）",
+        "MC": "节次名称（缺失时为「第NN节」）",
+        "KSSJ": "开始时间（HH:mm，原值可能带秒）",
+        "JSSJ": "结束时间（HH:mm，原值可能带秒）"
+      },
+      "verification": "verified-logged-in"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/cxrqdydzcxq.do",
+      "method": "GET",
+      "params": ["RQ", "XN", "XQ"],
+      "purpose": "按日期查询所在教学周",
+      "rowsKey": "cxrqdydzcxq",
+      "fields": {
+        "ZC": "当前教学周（整数）",
+        "ZZC": "总周数（缺失时默认 20）",
+        "XQJ": "星期几（1~7）"
+      },
+      "verification": "static-plus-app-usage",
+      "verificationNote": "字段依据前端缓存样例；App 内使用该接口推算周次与总周数。"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/xscxkb.do",
+      "method": "GET",
+      "params": ["XNXQDM", "SKZC"],
+      "purpose": "按学期（与可选周次）查询课程列表",
+      "rowsKey": "xscxkb",
+      "paramsNote": "XNXQDM 为学期代码（来自 cxdqxnxq.do 的 DM）；SKZC 为周次（整数，可选；不传时返回整个学期课程）",
+      "fields": {
+        "KCM": "课程名称",
+        "SKXQ": "上课星期（1~7）",
+        "KSJC": "开始节次（整数）",
+        "JSJC": "结束节次（整数）",
+        "SKZC": "上课周次的位串：第 n 位为 1 表示第 n 周上课",
+        "ZCMC": "周次文字（如 4-18周；位串缺失时回退解析）",
+        "JASMC": "上课教室",
+        "SKJS": "上课教师",
+        "YPSJDD": "视频 / 直播上课地点（部分课程有）"
+      },
+      "verification": "verified-logged-in"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/xnxqcx.do?*order=-DM",
+      "method": "GET",
+      "params": [],
+      "purpose": "全部学年学期列表",
+      "rowsKey": "xnxqcx",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/cxzcxqdydrq.do",
+      "method": "GET",
+      "params": ["RQ"],
+      "purpose": "查询某教学周对应的日期范围",
+      "rowsKey": "cxzcxqdydrq",
+      "verification": "static-unverified"
+    },
+    {
+      "path": "/jwapp/sys/wdkbMobile/modules/wdkb/cxxljc.do",
+      "method": "POST",
+      "params": [],
+      "purpose": "查询校历（POST）",
+      "rowsKey": "cxxljc",
+      "verification": "static-unverified"
+    }
+  ],
+  "notes": [
+    "HTML 入口页为 serviceCallback，未登录会跳转 authserver 统一身份认证；登录成功回到页面后即可用会话 Cookie 请求上述 .do 接口。",
+    "同一入口页内的 H5 还包含 xswpkc（我的微课）、xsdkkc（我的调课）等子应用，未在本表展开。",
+    "课程数据不是按周过滤的：xscxkb.do 返回的行包含每周的上课安排，客户端用 SKZC 位串自行按周过滤。",
+    "不要在仓库里保存 Cookie 或课表原始响应（含个人课表）。"
+  ]
+}

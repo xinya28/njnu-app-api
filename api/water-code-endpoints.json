@@ -1,0 +1,77 @@
+{
+  "title": "南京师范大学生活用水（UWC WebApp）用水码接口（脱敏）",
+  "analyzedOn": "2026-12-25",
+  "baseUrl": "http://apppay.njnu.edu.cn:8080",
+  "webappEntry": "http://apppay.njnu.edu.cn:8080/uwc_webapp/",
+  "source": {
+    "bundle": "js/app.c9c9935f.js（模块 01ea / ed08 / b775）与 chunk-f05d27dc",
+    "note": "接口路径、报文封装、加密与签名字段均从前端公开脚本还原，并对匿名只读查询做过响应解密验证；原始 bundle 未入库。"
+  },
+  "request": {
+    "method": "POST",
+    "contentType": "application/x-www-form-urlencoded; charset=UTF-8",
+    "body": "paramStr=<urlencode(Base64(3DES-CBC-PKCS7(JSON)))>",
+    "jsonPayload": "业务字段 + sign（sign 由请求拦截器在加密前写入；不包含 merchantKey）",
+    "crypto": {
+      "algorithm": "DESede/CBC/PKCS5Padding（CryptoJS TripleDES，PKCS7 padding）",
+      "keyBytes": 24,
+      "iv": "8 个 ASCII 字符 0（00000000）",
+      "encoding": "标准 Base64，无换行（非 Hex）",
+      "keyInjection": "固定口令不随仓库分发；本地运行通过环境变量 NNU_UWC_DES_KEY 注入（与公开 H5 前端常量一致）"
+    },
+    "signing": {
+      "steps": [
+        "把全部业务字段（含 Time）转为字符串；加入临时字段 merchantKey=<公开前端固定口令>。",
+        "按 key 字典序排序，拼成 k=v&k=v...（URL 表单样式，不做 URL 编码）。",
+        "对拼接串取 MD5 小写 hex，得到 32 字符字符串。",
+        "对 MD5 hex 字符串再做 Base64，得到 sign；写入请求 JSON 后删除 merchantKey。"
+      ],
+      "merchantKeyInjection": "固定口令不随仓库分发；本地运行通过环境变量 NNU_UWC_MERCHANT_KEY 注入",
+      "output": "Base64(MD5 hex)"
+    }
+  },
+  "response": {
+    "outer": "{\"resultMap\":\"<标准 Base64>\"}",
+    "envelope": "用同一 3DES key/iv 解密 resultMap → {\"code\":\"1\",\"sign\":\"...\",\"data\":\"<JSON 字符串>\"}",
+    "data": "data 是 JSON 字符串，需要再解析一次",
+    "dataFields": {
+      "ranCode": "当前有效用水码；缺失或为 \"0\" 表示当前没有有效码",
+      "ranValidTime": "有效期（分钟）",
+      "ranIntervalTime": "两次获取的最小间隔（秒）",
+      "ranGetTimes": "今日已获取次数",
+      "ranValidTimes": "今日剩余可获取次数",
+      "ranDeviceAmount": "可提供用水码的设备数量 / 限额（前端展示用）",
+      "ranApplyTime": "本次码的生成时间",
+      "serverTime": "服务器当前时间"
+    },
+    "remainingValidity": "剩余秒数 = ranValidTime * 60 - (serverTime - ranApplyTime)（Asia/Shanghai）",
+    "successCode": "code == \"1\"（字符串）"
+  },
+  "endpoints": [
+    {
+      "path": "/uwc_web_app/randomWaterCodeApp/queryRanCode",
+      "method": "POST",
+      "params": ["accNum"],
+      "purpose": "查询当前有效用水码与次数 / 有效期信息（只读）",
+      "sideEffects": "无（不扣次数）",
+      "requiresLogin": "不需要 etToken；只需校园卡账号 accNum",
+      "verification": "verified-anonymous-readonly",
+      "verificationNote": "2026-12-25 用假 accNum 实测可解密 resultMap 得到 code=1 与 data 字段；在已登录校园卡的设备上用真实 accNum 查询返回 code=1 且无 ranCode（当前无有效码）。"
+    },
+    {
+      "path": "/uwc_web_app/randomWaterCodeApp/createRanCode",
+      "method": "POST",
+      "params": ["accNum"],
+      "purpose": "获取新的生活用水码",
+      "sideEffects": "会扣减当日可获取次数（ranValidTimes），并受 ranIntervalTime 间隔限制；任何自动化路径都不应调用，只能由用户明确操作一次",
+      "requiresLogin": "不需要 etToken；只需校园卡账号 accNum",
+      "verification": "static-unverified",
+      "verificationNote": "协议与 queryRanCode 相同（共用解析），未调用真实账号（避免消耗次数）。"
+    }
+  ],
+  "relatedNotes": [
+    "/getH5QRCode 是一卡通 easytong 的虚拟校园码（电子卡二维码），不是生活用水码，两者不要混用。",
+    "该接口只返回用水码数字与有效期，没有二维码图片；官方页面地址为 webappEntry。",
+    "请求与响应均为明文 HTTP，仅校园网内可达。"
+  ]
+}

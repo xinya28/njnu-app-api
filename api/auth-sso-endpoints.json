@@ -1,0 +1,49 @@
+{
+  "title": "南京师范大学统一身份认证（CAS）与各系统 SSO 回调（脱敏）",
+  "analyzedOn": "2026-12-25",
+  "cas": {
+    "host": "https://authserver.nnu.edu.cn",
+    "loginUrl": "https://authserver.nnu.edu.cn/authserver/login",
+    "loginUrlTemplate": "https://authserver.nnu.edu.cn/authserver/login?service={service}",
+    "serviceValidate": "https://authserver.nnu.edu.cn/authserver/p3/serviceValidate?service={service}&ticket={ticket}&format=JSON",
+    "notes": [
+      "service 参数需 URL 编码；登录成功后 CAS 302 回跳 service，并附带 ticket=ST-...（一次性票据）。",
+      "票据校验可用 p3/serviceValidate 的 JSON 格式，返回用户账号与属性。",
+      "统一认证只在设备端 WebView / 自定义标签页内完成，客户端不保存统一认证密码。"
+    ]
+  },
+  "services": [
+    {
+      "system": "校园卡（一卡通）",
+      "service": "http://202.119.107.126/easytong_app/h5/h5FunctionList/SSO2H5",
+      "flow": [
+        "authserver 登录成功 → 302 回跳 service（SSO2H5）。",
+        "SSO2H5 再 302 到一卡通 H5 的取票页：http://202.119.107.126/easytong_webapp/static/getAuthInfo.html?etToken=<token>&AccNum=<账号>&Epid=<入口号>",
+        "取票页写入 localStorage / Cookie 后进入一卡通 H5 首页 http://202.119.107.126/easytong_webapp/index.html",
+        "客户端从 URL / Cookie / localStorage 取 etToken、AccNum、Epid，后续调用一卡通后端接口"
+      ],
+      "tokenNotes": "SSO 签发的 etToken 只在 202.119.107.126/easytong_app 域有效；同一 token 对 apppay.njnu.edu.cn:81/easytong_app 调用 GetAccInfo 返回 40004（此前「登录已过期」的根因就是域不对）。",
+      "verification": "verified-app (WebView 实测 SSO 链路，GetAccInfo 返回 code=1；其它需要 etToken 的接口已接入客户端，未在脱敏环境中逐一实测)"
+    },
+    {
+      "system": "课表（ehallapp · wdkbMobile）",
+      "service": "http://ehallapp.nnu.edu.cn/jwapp/sys/wdkbMobile/*default/index.do",
+      "flow": [
+        "authserver 登录成功 → 回跳 service 页面（ehallapp 颁发会话 Cookie）。",
+        "随后以该 Cookie 调用 /jwapp/sys/wdkbMobile/modules/wdkb/*.do 查询课表。"
+      ],
+      "verification": "verified-app (登录态下已取到课表)"
+    }
+  ],
+  "hosts": [
+    "https://authserver.nnu.edu.cn（统一身份认证）",
+    "http://202.119.107.126（一卡通 SSO2H5 与 easytong_app / easytong_webapp 业务域）",
+    "http://ehallapp.nnu.edu.cn（课表 wdkbMobile）",
+    "http://apppay.njnu.edu.cn:81（一卡通 H5 前端入口 easytong_webapp，旧版匿名白名单接口所在域）"
+  ],
+  "notes": [
+    "本文件只列身份认证与单点登录路径，不含任何账号、口令、ticket、Cookie 或 token。",
+    "部分宿主只接受明文 HTTP（校内网），客户端需为上述内网域名放行 cleartext；authserver 为 HTTPS。",
+    "校园卡 SSO2H5 入口 URL 会被 302 到 https://authserver.nnu.edu.cn/authserver/login?...，因此客户端判定完成页时需同时接受 202.119.107.126 与 apppay.njnu.edu.cn 两个域。"
+  ]
+}

@@ -1,7 +1,7 @@
 # 南师大 App（南京师范大学）能力调研与接口整理（脱敏版）
 
 > 目的：把「南师大 App / 智慧公寓 / 缴费大厅」里能捞出来的功能、接口、参数、签名规则和现有小组件工程整理成一份可迁移文档，方便在 dsh 上继续做。
-> 整理时间：2026-12-21，2026-12-22 增量补充（见第 11、12 节）。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
+> 整理时间：2026-12-21，2026-12-22 增量补充（见第 11、12 节），2026-12-25 增量补充（见第 13 节）。**脱敏版**：设备型号、真实房间与读数、凭据与密钥材料已移除。标注「已验证」的接口曾在 Android 真机上实测；其余为静态分析整理，未逐项验证。
 
 ---
 
@@ -11,7 +11,9 @@
 |---|---|---|---|---|
 | **缴费大厅（payment_webapp）** | `http://apppay.njnu.edu.cn:7081` | **不需要登录**（只要 `time` + `sign`） | 查全部缴费项目、查任意电费房间的地址树、**查任意房间剩余电量**、查项目详情、查/发起缴费单等（部分写操作需要 h5Token/accNum） | ✅ 实测可用 |
 | 智慧公寓（wxweb H5，原「智慧公寓/在线缴费」） | `http://apppay.njnu.edu.cn:83/wxweb/` | 需要 App 内 SSO token（`h5Token`/personId） | 学生水电信息、账单、抄表读数、报修、晚归、水电退费等 1106 个去重 `adornUrl` 路径组合 | ⚠️ 未登录时 302 跳 `hoyOauth`；App 内 token 曾提示「该账号已在其它地方登录」，此路当前不通 |
-| 一卡通（easytong） | `http://apppay.njnu.edu.cn:81/easytong_webapp/`，后端基址 `http://apppay.njnu.edu.cn:81/easytong_app` | 多数接口需要会话 `etToken`；少量白名单接口匿名 | 卡户、钱包、充值/提现、交易、门禁/水控、人脸、通知等 | 2026-12-22 已静态整理 124 条路径；3 个匿名只读接口实测通过，见第 11 节 |
+| 一卡通（easytong） | `http://apppay.njnu.edu.cn:81/easytong_webapp/`，后端基址 `http://apppay.njnu.edu.cn:81/easytong_app` | 多数接口需要会话 `etToken`；少量白名单接口匿名 | 卡户、钱包、充值/提现、交易、门禁/水控、人脸、通知等 | 2026-12-22 已静态整理 124 条路径；3 个匿名只读接口实测通过，见第 11 节；2026-12-25 补充 SSO 回调在 `202.119.107.126` 下发 `etToken`（只对该域有效），见第 13 节 |
+| 生活用水（UWC WebApp） | `http://apppay.njnu.edu.cn:8080/uwc_webapp/`，接口基址同域 `/uwc_web_app/` | 不需要 `etToken`，只要校园卡账号 `accNum` | 查询当前用水码（只读）、获取新码（扣当日次数） | 2026-12-25 还原 3DES + sign 协议并实测解密，见第 13 节 |
+| 课表（ehallapp · wdkbMobile） | `http://ehallapp.nnu.edu.cn/jwapp/sys/wdkbMobile/*default/index.do` | 统一认证 CAS 后的 ehallapp 会话 Cookie | 当前学期、节次时间、周次、课程列表 | 2026-12-25 已接入客户端并取到课表，见第 13 节 |
 | 电子门锁 | `http://apppay.njnu.edu.cn:18081/redirect/mobile/cas/sso` | CAS SSO | 电子门锁 | 仅入口 |
 | 毕业生餐券 | `http://apppay.njnu.edu.cn:19093/uetplatform/simple/login?tenantCode=nsd` | 登录 | 餐券 | 仅入口 |
 | 天翼缴费 | `http://apppay.njnu.edu.cn:4001/APP_PAY/sso.jsp` | SSO | 天翼缴费 | 仅入口 |
@@ -400,3 +402,15 @@ adb install -r build/ElectricWidget.apk
 - 通过今日校园公开租户接口确认南师大入口（统一认证 `authserver.nnu.edu.cn`、服务大厅 `njnu.campusphere.net/wec-amp-portal/`、ehallapp 一卡通入口、反馈页等）；原文中的令牌/应用标识字段不入库。脱敏快照见 [data/cpdaily-tenant-njnu.json](../data/cpdaily-tenant-njnu.json)。
 - 新增接口线索：网上服务大厅公开前端 50 条 POST 路径（[api/campus-portal-endpoints.json](../api/campus-portal-endpoints.json)）、反馈 H5 5 条（[api/feedback-h5-endpoints.json](../api/feedback-h5-endpoints.json)）、今日校园公开配置 3 条 GET（[api/cpdaily-public-endpoints.json](../api/cpdaily-public-endpoints.json)）。门户 `POST /school/getSchoolInfo` 匿名实测成功，其余个人/写接口未调用。
 - Manifest 中第三方 SDK 的 Key/AppSecret/AppID 实际值均隐藏；只保留字段名作为安全提示。完整说明见 [南师大App本体静态分析（2026-12-22）](南师大App本体静态分析-2026-12-22.md)。
+
+---
+
+## 13. 2026-12-25 增量：生活用水、课表、统一认证 / SSO
+
+> 详细内容与字段表见 [南师大接口增量调研-2026-12-25.md](南师大接口增量调研-2026-12-25.md)，结构化数据见 `api/water-code-endpoints.json`、`api/schedule-ehall-endpoints.json`、`api/auth-sso-endpoints.json`。
+
+- **生活用水 UWC WebApp**：`http://apppay.njnu.edu.cn:8080/uwc_webapp/`，接口 `POST /uwc_web_app/randomWaterCodeApp/queryRanCode`（只读）与 `createRanCode`（**扣当日次数**，仅用户主动调用）。报文 `paramStr=urlencode(Base64(3DES-CBC-PKCS7(JSON{...,sign})))`，`sign = Base64(MD5(按 key 排序 k=v&...，含临时 merchantKey))`；响应 `resultMap` 同 key 解密得 `{code,sign,data}`，`data` 为 JSON 字符串，字段 `ranCode`/`ranValidTime`/`ranIntervalTime`/`ranGetTimes`/`ranValidTimes`/`ranApplyTime`/`serverTime`。固定口令不入库（见 SECURITY.md）。`/getH5QRCode` 是虚拟校园码，不是用水码。
+- **课表 ehallapp wdkbMobile**：入口 `http://ehallapp.nnu.edu.cn/jwapp/sys/wdkbMobile/*default/index.do`，统一认证登录后带 Cookie 请求 `/jwapp/sys/wdkbMobile/modules/wdkb/{cxdqxnxq,cxjcsj,cxrqdydzcxq,xscxkb}.do`；字段 `KCM`/`SKXQ`/`KSJC`/`JSJC`/`SKZC`（位串）/`ZCMC`/`JASMC`/`SKJS`。
+- **统一认证与校园卡 SSO**：`https://authserver.nnu.edu.cn/authserver/login?service={service}`；校园卡 service `http://202.119.107.126/easytong_app/h5/h5FunctionList/SSO2H5` → `easytong_webapp/static/getAuthInfo.html?etToken=...&AccNum=...&Epid=...`。**SSO 签发的 etToken 只在 `202.119.107.126/easytong_app` 域有效**（对 `apppay.njnu.edu.cn:81` 返回 40004）。
+- **电费**：`getLevel` 逐级 1～4 级（用接口返回的 `addressId`）、`getBalance` 返回 `data.usedAmp`；21 个电费项目与 `data/fee-items.json` 一致。
+- **参考脚本**：`scripts/njnu-api.mjs` 新增 `water <accNum>`（只读查询）与 `selftest`（离线自检）。

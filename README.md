@@ -2,7 +2,7 @@
 
 > 整理南京师范大学 App Android 安装包、缴费大厅、一卡通、生活用水、课表、统一认证、智慧公寓及网上服务大厅等入口中可观察到的接口与组件面，并附带一个已脱敏的 Android 电费桌面小组件源码。
 > **本项目为个人学习与自用研究整理，与南京师范大学官方无关。**
-> 最近更新：2026-12-25（新增生活用水 UWC、课表 ehallapp wdkbMobile、统一认证 / 校园卡 SSO 资料，见 [增量调研 2026-12-25](docs/南师大接口增量调研-2026-12-25.md)）。
+> 最近更新：2026-12-28（新增校园码 ehallapp lwPsXykApp 接口与 WAF 约束，见 [增量调研 2026-12-28](docs/南师大接口增量调研-2026-12-28.md)）。
 
 ## 安全与使用边界
 
@@ -25,6 +25,7 @@
 | [api/water-code-endpoints.json](api/water-code-endpoints.json) | 生活用水（UWC WebApp）2 个用水码接口、3DES + sign 报文协议与返回字段 |
 | [api/schedule-ehall-endpoints.json](api/schedule-ehall-endpoints.json) | 课表（ehallapp wdkbMobile）7 个 `.do` 接口、参数与字段说明 |
 | [api/auth-sso-endpoints.json](api/auth-sso-endpoints.json) | 统一身份认证（CAS）与校园卡 / 课表 SSO 回调链路、域约束 |
+| [api/campus-code-endpoints.json](api/campus-code-endpoints.json) | 校园码（ehallapp lwPsXykApp）页面入口、2 个业务接口、WAF 约束与刷新规则 |
 | [api/dormitory-utility-endpoints.json](api/dormitory-utility-endpoints.json) | 智慧公寓水电相关的 3 个接口说明（需登录 token） |
 | [api/dormitory-endpoints.json](api/dormitory-endpoints.json) | 1106 条智慧公寓接口的增强索引：客户端键名、已观测方法和参数线索（静态未逐一验证） |
 | [api/dormitory-adorn-urls.csv](api/dormitory-adorn-urls.csv) | 从智慧公寓前端静态提取的 1106 个去重 `module,path` 组合（未逐一验证） |
@@ -32,6 +33,7 @@
 | [data/fee-items.json](data/fee-items.json) | 14 个分类 / 47 个项目的公开编号与名称（已剔除账号信息，含 21 个电费项目） |
 | [docs/南师大接口增量调研-2026-12-22.md](docs/南师大接口增量调研-2026-12-22.md) | 12-22 增量：一卡通签名 / 匿名白名单、只读复查与智慧公寓索引增强 |
 | [docs/南师大接口增量调研-2026-12-25.md](docs/南师大接口增量调研-2026-12-25.md) | 12-25 增量：生活用水、课表、统一认证 / SSO 与电费确认 |
+| [docs/南师大接口增量调研-2026-12-28.md](docs/南师大接口增量调研-2026-12-28.md) | 12-28 增量：校园码（ehallapp lwPsXykApp）、WAF 约束与刷新规则 |
 | [docs/南师大App本体静态分析-2026-12-22.md](docs/南师大App本体静态分析-2026-12-22.md) | 10.1.2 安装包静态面：签名、加固、Manifest、SDK、权限、深链与公开门户线索 |
 | [api/app-surface.json](api/app-surface.json) | 安装包版本 / 哈希 / 签名、组件、权限、深链、Cordova 桥和 SDK 族的脱敏结构化摘要 |
 | [api/campus-portal-endpoints.json](api/campus-portal-endpoints.json) | 网上服务大厅公开前端中的 50 条 POST 接口路径及推定用途 |
@@ -89,6 +91,14 @@
 - 统一认证 CAS 登录后由 ehallapp 下发会话 Cookie；请求带 `X-Requested-With: XMLHttpRequest` 与 `Referer`。
 - 主要接口（GET）：`cxdqxnxq.do`（当前学期）、`cxjcsj.do`（节次时间）、`cxrqdydzcxq.do`（按日期查周次）、`xscxkb.do?XNXQDM=&SKZC=`（课程列表）。
 - 字段：`KCM` 课程、`SKXQ` 星期、`KSJC` / `JSJC` 起止节次、`SKZC` 周次位串、`ZCMC` 周次文字、`JASMC` 教室、`SKJS` 教师。完整清单见 [api/schedule-ehall-endpoints.json](api/schedule-ehall-endpoints.json)。
+
+### 4.1 校园码（ehallapp · lwPsXykApp，需统一认证登录态）
+
+- 页面入口：`http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/qrcode.do` → `.../*default/index.do#/qrcode`（「我的虚拟校园码」）。
+- `POST /qljfw/sys/lwPsXykApp/mobile/modules/WisCardViewController/getFirmInformation.do`（空表单）→ `data.CSXX.CSDM` / `JKFS` / `SJLY` 与 `JKXX` 开关。
+- `POST /qljfw/sys/lwPsXykApp/mobile/modules/WisCardViewController/queryCommonQrCode.do`，表单 `data={"CSDM":"zjzy","JKFS":"HTTP"}` → `data.QRCODE`（二维码文本，约 120 字符 + `,` + 5 位数字）。
+- 页面每 60 秒自动刷新，点击二维码立即重新获取；`QRCODE` 为敏感付款码，不要写入日志或文件。
+- **瑞数 WAF**：页面内 XHR 会自动追加 `ua6R2Qbf` 等动态参数，仅带 Cookie 的外部直连返回 403；需在已加载页面的 WebView 上下文内通过同源 XHR 获取。详见 [api/campus-code-endpoints.json](api/campus-code-endpoints.json)。
 
 ### 5. 统一认证与 SSO
 
@@ -166,8 +176,8 @@ sh build.sh
 
 | 仓库 | 说明 |
 |---|---|
-| [xinya28/Nh](https://github.com/xinya28/Nh) | NNU Helper：基于本仓库接口资料的 Android 校园助手（课表 / 校园卡 / 电费 / 用水码 / 校园 VPN） |
+| [xinya28/Nh](https://github.com/xinya28/Nh) | NNU Helper：基于本仓库接口资料的 Android 校园助手（课表 / 校园卡 / 校园码 / 电费 / 用水码 / 校园 VPN） |
 
 ## 验证与脱敏
 
-这个仓库是从迁移包新建的脱敏归档，没有导入原始 Git 历史；原始抓包、H5 产物、APK、密钥库与含个人信息的响应未纳入任何提交。2026-12-22 又复查了公开 H5 及 App 安装包本体：只保存静态分析出的接口目录、组件 / SDK 摘要、少量匿名只读结果与公开配置字段；原始 bundle、APK / 解包文件、第三方 Key/Secret、令牌和会话数据均未入库。2026-12-25 增补生活用水、课表与统一认证 / SSO 资料时，同样只记录接口路径、字段名与协议算法，未写入任何固定口令、Cookie、token、个人课表或用水码。具体移除项与复核方法见 [SECURITY.md](SECURITY.md)。
+这个仓库是从迁移包新建的脱敏归档，没有导入原始 Git 历史；原始抓包、H5 产物、APK、密钥库与含个人信息的响应未纳入任何提交。2026-12-22 又复查了公开 H5 及 App 安装包本体：只保存静态分析出的接口目录、组件 / SDK 摘要、少量匿名只读结果与公开配置字段；原始 bundle、APK / 解包文件、第三方 Key/Secret、令牌和会话数据均未入库。2026-12-25 增补生活用水、课表与统一认证 / SSO 资料时，同样只记录接口路径、字段名与协议算法，未写入任何固定口令、Cookie、token、个人课表或用水码；2026-12-28 增补校园码时只记录页面入口、接口路径、字段名与 WAF 约束，未保存真实 QRCODE 或会话数据。具体移除项与复核方法见 [SECURITY.md](SECURITY.md)。

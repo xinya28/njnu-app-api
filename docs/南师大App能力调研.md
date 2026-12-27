@@ -414,3 +414,15 @@ adb install -r build/ElectricWidget.apk
 - **统一认证与校园卡 SSO**：`https://authserver.nnu.edu.cn/authserver/login?service={service}`；校园卡 service `http://202.119.107.126/easytong_app/h5/h5FunctionList/SSO2H5` → `easytong_webapp/static/getAuthInfo.html?etToken=...&AccNum=...&Epid=...`。**SSO 签发的 etToken 只在 `202.119.107.126/easytong_app` 域有效**（对 `apppay.njnu.edu.cn:81` 返回 40004）。
 - **电费**：`getLevel` 逐级 1～4 级（用接口返回的 `addressId`）、`getBalance` 返回 `data.usedAmp`；21 个电费项目与 `data/fee-items.json` 一致。
 - **参考脚本**：`scripts/njnu-api.mjs` 新增 `water <accNum>`（只读查询）与 `selftest`（离线自检）。
+
+---
+
+## 14. 2026-12-28 增量：校园码（ehallapp · lwPsXykApp）
+
+> 详细内容见 [南师大接口增量调研-2026-12-28.md](南师大接口增量调研-2026-12-28.md)，结构化数据见 [api/campus-code-endpoints.json](../api/campus-code-endpoints.json)。
+
+- **入口**：`http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/qrcode.do` → `http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/*default/index.do#/qrcode`，页面标题「我的虚拟校园码」，提示「每分钟自动刷新，请当面使用勿泄漏」。
+- **接口**：`POST .../WisCardViewController/getFirmInformation.do`（空表单）取 `CSDM`（`zjzy`）、`JKFS`（`HTTP`）、`SJLY`（`2`）；`POST .../WisCardViewController/queryCommonQrCode.do`（表单 `data={"CSDM":"zjzy","JKFS":"HTTP"}`）返回 `data.QRCODE`（二维码文本，约 120 字符 + `,` + 5 位数字）。
+- **刷新**：页面每 60 秒自动获取一次，点击二维码可立即刷新。
+- **WAF**：ehallapp 有瑞数动态防护，页面内 XHR 会自动追加 `ua6R2Qbf` 等动态参数；仅带 Cookie 直连返回 403，须在已加载页面的 WebView 上下文中通过同源 XHR 获取。
+- **注意**：`QRCODE` 是敏感付款码，不写入日志、文件或仓库；与一卡通 easytong 的 `/getH5QRCode` 不是同一入口。

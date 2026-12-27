@@ -1,0 +1,89 @@
+{
+  "title": "南京师范大学校园码（ehallapp · lwPsXykApp「我的虚拟校园码」）接口（脱敏）",
+  "analyzedOn": "2026-12-28",
+  "baseUrl": "http://ehallapp.nnu.edu.cn",
+  "appPath": "/qljfw/sys/lwPsXykApp",
+  "pageEntry": "http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/qrcode.do",
+  "pageAfterRedirect": "http://ehallapp.nnu.edu.cn/qljfw/sys/lwPsXykApp/*default/index.do#/qrcode",
+  "frontend": {
+    "entryScript": "/qljfw/sys/lwPsXykApp/*default/mobile/qrcode/qrcode.js",
+    "entryTemplate": "/qljfw/sys/lwPsXykApp/*default/mobile/qrcode/qrcode.html",
+    "pageTitle": "我的虚拟校园码",
+    "pageTip": "每分钟自动刷新，请当面使用勿泄漏",
+    "refreshIntervalSeconds": 60,
+    "clickToRefresh": "点击 #codeForm 触发 clickQrcode 立即重新获取"
+  },
+  "auth": {
+    "required": "ehallapp 会话 Cookie（统一身份认证 CAS 登录获得）。未登录访问 qrcode.do 会 302 到 authserver.nnu.edu.cn 登录页。",
+    "transport": "明文 HTTP，仅校园网内可达（也可经系统 VPN）",
+    "env": "需在 ehallapp 页面上下文（WebView）内加载并执行"
+  },
+  "waf": {
+    "mechanism": "瑞数动态防护（动态参数 ua6R2Qbf 等）",
+    "detail": "页面 JS 发出的 XHR 会被自动追加 ua6R2Qbf=... 参数；仅带 Cookie 的外部直连（curl / OkHttp）返回 403。",
+    "recommendedClient": "WebView 加载 qrcode.do，由页面上下文发起同源 XHR；可在 onPageCommitVisible 注入 XHR hook 读取 queryCommonQrCode.do 的响应文本，再用本地二维码库渲染。"
+  },
+  "endpoints": [
+    {
+      "path": "/qljfw/sys/lwPsXykApp/mobile/modules/WisCardViewController/getFirmInformation.do",
+      "method": "POST",
+      "contentType": "application/x-www-form-urlencoded",
+      "params": [],
+      "purpose": "获取校园码厂商与接口方式信息",
+      "response": {
+        "code": "0",
+        "msg": "成功",
+        "data": {
+          "CSXX": {
+            "CSDM": "zjzy",
+            "CSMC": "浙江正元",
+            "JKFS": "HTTP",
+            "SJLY": "2",
+            "SFSY": "1",
+            "WID": "1",
+            "PX": 1.0,
+            "SJLY_DISPLAY": "接口"
+          },
+          "JKXX": {"BKGS": true, "XGMM": true}
+        }
+      },
+      "notes": [
+        "页面先调用本接口取 CSDM（校区码厂商）与 JKFS（接口方式），再请求 queryCommonQrCode。",
+        "JKXX 中的 BKGS / XGMM 为卡片挂失 / 修改密码功能开关。"
+      ],
+      "verification": "verified-logged-in"
+    },
+    {
+      "path": "/qljfw/sys/lwPsXykApp/mobile/modules/WisCardViewController/queryCommonQrCode.do",
+      "method": "POST",
+      "contentType": "application/x-www-form-urlencoded",
+      "params": [
+        {"name": "data", "in": "form", "required": true, "desc": "JSON 字符串：{\"CSDM\":\"zjzy\",\"JKFS\":\"HTTP\"}（URL 编码后作为表单字段 data 的值）"}
+      ],
+      "purpose": "获取当前校园码（付款二维码）文本",
+      "response": {
+        "code": "0",
+        "msg": "成功",
+        "data": {"QRCODE": "<二维码文本，约 120 个字符的十六进制串 + 逗号 + 5 位数字，实际值不入库>"}
+      },
+      "notes": [
+        "若 getFirmInformation 返回 SJLY == \"1\"，请求体会额外带 USER_ID；本校实测 SJLY == \"2\"，只用 CSDM + JKFS。",
+        "页面每 60 秒自动调用一次，点击二维码可立即重新获取。",
+        "QRCODE 为敏感付款码，禁止写入日志、文件或公开仓库。"
+      ],
+      "verification": "verified-logged-in"
+    }
+  ],
+  "auxiliaryRequests": [
+    {"method": "GET", "path": "/qljfw/sys/emappagelog/config/lwPsXykApp.do", "purpose": "页面配置（模块列表：校园卡设置 / 校园卡信息 / 权限管理 / 校园卡）", "verification": "verified-logged-in"},
+    {"method": "GET", "path": "/qljfw/sys/lwpub/mobile/api/public/users/menu.do", "purpose": "菜单与页面清单（含 wdxyk / qrcode 路由）", "verification": "verified-logged-in"},
+    {"method": "GET", "path": "/qljfw/sys/lwpub/mobile/api/authenticated/users/setupDefaultRole.do", "purpose": "设置默认角色", "verification": "verified-logged-in"},
+    {"method": "POST", "path": "/qljfw/sys/lwpub/api/getServerTime.do", "purpose": "服务器时间（返回 date 形如 2026/12/28 04:49:48）", "verification": "verified-logged-in"}
+  ],
+  "notes": [
+    "qrcode.do 是 ehallapp 轻服务 lwPsXykApp 的「我的虚拟校园码」，与一卡通 easytong 的 /getH5QRCode 不是同一入口。",
+    "页面加载需要 ehallapp 会话 Cookie；未登录时会 302 到 https://authserver.nnu.edu.cn/authserver/login?service=...qrcode.do，登录成功后再跳回 *default/index.do#/qrcode。",
+    "ehallapp 有瑞数动态 WAF：页面内 XHR 会自动附加 ua6R2Qbf 等动态参数，外部直连（仅 Cookie）返回 403，因此必须在已加载页面的 WebView 上下文中通过同源 XHR 获取。",
+    "验证方式：在 App WebView 中加载 qrcode.do，hook XMLHttpRequest 读取 queryCommonQrCode.do 的响应并解析 data.QRCODE，再用本地二维码库（如 zxing）生成二维码；未记录或保存任何真实 QRCODE、Cookie、token。"
+  ]
+}
